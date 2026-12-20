@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-label="Sample terminal preview showing ccuse switching providers safely with masked output">
+  <rect width="880" height="310" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Window bar -->
+  <rect width="880" height="36" rx="14" fill="#161b22"/>
+  <rect y="20" width="880" height="16" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="440" y="23" text-anchor="middle" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Command Prompt — ccuse</text>
+
+  <!-- Terminal lines -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="13">
+    <text x="26" y="70" fill="#34d399">C:\Users\you&gt;</text>
+    <text x="142" y="70" fill="#f0f6fc">ccuse</text>
+
+    <text x="26" y="96" fill="#8b949e">Saved Claude Code providers:</text>
+    <text x="26" y="118" fill="#c9d1d9">  1. bynara      https://router.bynara.id    model=glm-5.3-flash-free  (key OK)</text>
+    <text x="26" y="140" fill="#38bdf8">  2. openrouter  https://openrouter.ai/api   model=nvidia/nemotron-3.5-super-vl:free  (key OK) [ACTIVE]</text>
+    <text x="26" y="162" fill="#c9d1d9">  3. gemini      http://127.0.0.1:8318       model=gemini-3.1-flash-lite  (key OK)</text>
+
+    <text x="26" y="192" fill="#f0f6fc">Pick provider number or name (Enter to cancel): </text>
+    <text x="415" y="192" fill="#fbbf24">2</text>
+    <text x="26" y="216" fill="#34d399">Switched Claude Code to: openrouter</text>
+    <text x="26" y="238" fill="#8b949e">  Base URL : https://openrouter.ai/api</text>
+    <text x="26" y="260" fill="#8b949e">  Model    : nvidia/nemotron-3.5-super-vl:free</text>
+    <text x="26" y="284" fill="#34d399">C:\Users\you&gt;</text>
+    <text x="142" y="284" fill="#f0f6fc">claude --continue</text>
+  </g>
+</svg>
