@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/hero-banner.jpg" alt="ai-cli-router Banner" width="100%" />
+  <img src="assets/hero-banner.jpg" alt="anykey Banner" width="100%" />
 </p>
 
-<h1 align="center">ai-cli-router</h1>
+<h1 align="center">anykey</h1>
 
 <p align="center">
   <strong>Multi-provider routing toolkit for AI coding CLIs on Windows — Claude Code, custom-built <code>ccuse</code> switcher, local Gemini proxy, and OpenCode v2.</strong>
@@ -61,8 +61,8 @@ On Windows, Claude Code typically lives at `%USERPROFILE%\.local\bin\claude.exe`
 
 ### 2. Install `ccuse` and the optional Gemini proxy
 ```powershell
-git clone https://github.com/<your-username>/ai-cli-router.git
-cd ai-cli-router
+git clone https://github.com/<your-username>/anykey.git
+cd anykey
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 This copies the scripts into `%USERPROFILE%\.claude\` and puts `ccuse.cmd` in `%USERPROFILE%\.local\bin\`. It **never overwrites** an existing `settings.json` or `providers.json`.
@@ -207,7 +207,7 @@ Claude Code displays a notice that gateway sessions are not eligible for free au
 ## Repository Structure
 
 ```text
-ai-cli-router/
+anykey/
 ├── README.md                          # Page 1 — Claude Code guide (you are here)
 ├── assets/
 │   ├── hero-banner.png                # Hero banner artwork
