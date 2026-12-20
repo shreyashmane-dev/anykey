@@ -2,6 +2,7 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/%F0%9F%93%98_Claude_Code-E07B5A?style=for-the-badge" alt="Claude Code (Active)" /></a>
   <a href="docs/ccuse.md"><img src="https://img.shields.io/badge/%E2%9A%A1_ccuse-21262D?style=for-the-badge" alt="ccuse" /></a>
+  <a href="docs/models.md"><img src="https://img.shields.io/badge/%F0%9F%A7%A0_Free_Models-21262D?style=for-the-badge" alt="Free Models" /></a>
   <a href="docs/gemini-proxy.md"><img src="https://img.shields.io/badge/%F0%9F%94%8C_Gemini_Proxy-21262D?style=for-the-badge" alt="Gemini Proxy" /></a>
   <a href="docs/providers-and-research.md"><img src="https://img.shields.io/badge/%F0%9F%94%AC_Providers_%26_Research-21262D?style=for-the-badge" alt="Providers & Research" /></a>
   <a href="docs/opencode.md"><img src="https://img.shields.io/badge/%F0%9F%92%BB_OpenCode-21262D?style=for-the-badge" alt="OpenCode" /></a>

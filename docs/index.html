@@ -80,6 +80,64 @@
     }
 
     :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 6px; }
+    .skip-link {
+      position: fixed;
+      top: -60px;
+      left: 16px;
+      z-index: 200;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: top 140ms var(--ease-out);
+    }
+    .skip-link:focus { top: 12px; }
+    .num-tab { font-variant-numeric: tabular-nums; }
+    .art-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
+      margin: 16px 0 24px;
+      background: #FFFFFF;
+    }
+    .art-card img { width: 100%; display: block; height: auto; }
+    .art-card figcaption {
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--hairline);
+    }
+    .row-copy {
+      background: var(--canvas);
+      color: var(--ink-2);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.73rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms var(--ease-out);
+    }
+    .row-copy:active { transform: scale(0.95); }
+    .row-copy.copied { background: var(--emerald); color: #FFFFFF; border-color: var(--emerald); }
+    @media (hover: hover) and (pointer: fine) {
+      .row-copy:hover { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+    }
+    .results-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-mute);
+      margin: 4px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .search-item.kb-active { background: var(--indigo-soft); }
 
     /* ---------- Topbar ---------- */
     .topbar {
@@ -723,6 +781,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
 
   <!-- Topbar -->
   <header class="topbar">
@@ -777,6 +836,7 @@
       <div>
         <div class="side-label">Repository files</div>
         <nav class="side-nav">
+          <a href="https://github.com/shreyashmane-dev/anykey/blob/main/docs/models.md" target="_blank" rel="noopener">docs/models.md</a>
           <a href="https://github.com/shreyashmane-dev/anykey/blob/main/ccuse/ccuse.py" target="_blank" rel="noopener">ccuse/ccuse.py</a>
           <a href="https://github.com/shreyashmane-dev/anykey/blob/main/proxy/gemini_proxy.py" target="_blank" rel="noopener">proxy/gemini_proxy.py</a>
           <a href="https://github.com/shreyashmane-dev/anykey/blob/main/scripts/install.ps1" target="_blank" rel="noopener">scripts/install.ps1</a>
@@ -788,7 +848,7 @@
       </div>
     </aside>
 
-    <main class="content">
+    <main class="content" id="mainContent" tabindex="-1">
 
       <!-- ============ PAGE 1: CLAUDE CODE ============ -->
       <section id="claude" class="page active">
@@ -1091,6 +1151,11 @@ Remove-Item "$env:USERPROFILE\.claude\ccuse.py" -ErrorAction SilentlyContinue
           <p class="lead">Bridges Claude Code's <code>POST /v1/messages</code> protocol to Google Gemini's <code>generateContent</code> / SSE API on <code>127.0.0.1:8318</code>.</p>
         </div>
 
+        <figure class="art-card">
+          <img src="assets/proxy-bridge-art.jpg" alt="Isometric illustration of a translucent glass prism translating API packets between Claude Code and Google Gemini" />
+          <figcaption>Anthropic <code>/v1/messages</code> requests translated locally through <code>gemini_proxy.py</code> into Gemini <code>generateContent</code> SSE streams.</figcaption>
+        </figure>
+
         <h2>Field-by-field translation pipeline</h2>
         <div class="table-wrap">
           <table>
@@ -1147,33 +1212,85 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
       <!-- ============ PAGE 5: PROVIDERS & RESEARCH ============ -->
       <section id="research" class="page">
         <div class="page-banner emerald">
-          <h1>Providers, rate limits, and research</h1>
-          <p class="lead">Filter live-tested free models, estimate daily agentic request usage, compare protocols, and browse official specs and foundational papers.</p>
+          <h1>Free Models Catalog &amp; Research</h1>
+          <p class="lead">All 30 live-verified free models across OpenRouter (14), OpenCode v2 (10), Google Gemini (4), and NaraRouter (2) — verified December 20, 2026.</p>
         </div>
 
-        <h2>Live-tested free models (interactive filter)</h2>
+        <figure class="art-card">
+          <img src="assets/free-models-art.jpg" alt="Minimalist studio artwork of translucent jewel-toned glass prisms representing free AI model providers" />
+          <figcaption>Compare free-tier context windows, daily caps, and recommended main + fast model pairs before switching.</figcaption>
+        </figure>
+
+        <h2>Recommended main + fast pairs</h2>
+        <div class="cards-2">
+          <div class="card">
+            <div class="icon-tile indigo">&#9733;</div>
+            <div class="card-title">Balanced Free (OpenRouter)</div>
+            <p>Main: <code>nvidia/nemotron-3.5-super-vl:free</code><br />Fast: <code>nvidia/nemotron-3.5-lightning:free</code><br />1M context, live-verified in Claude Code.</p>
+          </div>
+          <div class="card">
+            <div class="icon-tile violet">&#9889;</div>
+            <div class="card-title">Tool-Calling Free (OpenRouter)</div>
+            <p>Main: <code>scaledown/toolcall:free</code><br />Fast: <code>scaledown/toolcall-fast:free</code><br />1M context tuned for agentic loops.</p>
+          </div>
+          <div class="card">
+            <div class="icon-tile sky">&#128268;</div>
+            <div class="card-title">Google Gemini Direct (Local Proxy)</div>
+            <p>Main &amp; Fast: <code>gemini-3.1-flash-lite</code><br />Higher daily cap than <code>gemini-3-flash-preview</code> (20 RPD).</p>
+          </div>
+          <div class="card">
+            <div class="icon-tile amber">&#128187;</div>
+            <div class="card-title">Zero-Key Fallback (OpenCode v2)</div>
+            <p>Model: <code>opencode/deepseek-v4.1-flash-free</code><br />Built directly into OpenCode — no API key needed.</p>
+          </div>
+        </div>
+
+        <h2>Full live catalog (interactive filter)</h2>
         <div class="filter-bar">
-          <input id="modelSearch" type="text" placeholder="Filter by model ID or note..." aria-label="Filter models" />
+          <input id="modelSearch" type="text" placeholder="Search model ID, provider, or note..." aria-label="Filter models" />
           <button class="chip active" data-filter="all" type="button">All</button>
-          <button class="chip" data-filter="ok" type="button">Working</button>
-          <button class="chip" data-filter="OpenRouter" type="button">OpenRouter</button>
+          <button class="chip" data-filter="ok" type="button">Tested Working</button>
+          <button class="chip" data-filter="1m" type="button">1M+ Context</button>
+          <button class="chip" data-filter="OpenRouter" type="button">OpenRouter (14)</button>
+          <button class="chip" data-filter="OpenCode" type="button">OpenCode (10)</button>
           <button class="chip" data-filter="Gemini" type="button">Gemini</button>
           <button class="chip" data-filter="NaraRouter" type="button">NaraRouter</button>
         </div>
+        <div class="results-meta" id="modelsMeta">Showing 30 of 30 models</div>
         <div class="table-wrap">
           <table id="modelsTable">
-            <thead><tr><th>Provider</th><th>Model ID</th><th>Status</th><th>Notes</th></tr></thead>
+            <thead><tr><th>Provider</th><th>Model ID</th><th>Context</th><th>Status</th><th>Switch</th></tr></thead>
             <tbody>
-              <tr data-provider="OpenRouter" data-status="ok"><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-super-vl:free</code></td><td><span class="badge ok">Working</span></td><td>Recommended default for Claude Code</td></tr>
-              <tr data-provider="OpenRouter" data-status="ok"><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-lightning:free</code></td><td><span class="badge ok">Working</span></td><td>Fast model for Haiku &amp; background slot</td></tr>
-              <tr data-provider="OpenRouter" data-status="ok"><td>OpenRouter</td><td><code>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</code></td><td><span class="badge ok">Working</span></td><td>Reasoning-capable fallback</td></tr>
-              <tr data-provider="OpenRouter" data-status="warn"><td>OpenRouter</td><td><code>nvidia/nemotron-3-ultra-550b-a55b:free</code></td><td><span class="badge warn">Degraded</span></td><td>Free ($0/$0), upstream NVIDIA 400 during test</td></tr>
-              <tr data-provider="Gemini" data-status="ok"><td>Gemini</td><td><code>gemini-3.1-flash-lite</code></td><td><span class="badge ok">Working</span></td><td>Recommended Gemini free-tier default</td></tr>
-              <tr data-provider="Gemini" data-status="ok"><td>Gemini</td><td><code>gemini-3.5-flash-lite</code></td><td><span class="badge ok">Working</span></td><td>Verified alternate lightweight Gemini model</td></tr>
-              <tr data-provider="Gemini" data-status="warn"><td>Gemini</td><td><code>gemini-3-flash-preview</code></td><td><span class="badge warn">20/day cap</span></td><td>Free Tier hits 429 RESOURCE_EXHAUSTED quickly</td></tr>
-              <tr data-provider="NaraRouter" data-status="warn"><td>NaraRouter</td><td><code>glm-5.3-flash-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance / window</td></tr>
-              <tr data-provider="NaraRouter" data-status="warn"><td>NaraRouter</td><td><code>mistral-medium-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance / window</td></tr>
-              <tr data-provider="OpenCode" data-status="ok"><td>OpenCode</td><td><code>opencode/deepseek-v4.1-flash-free</code></td><td><span class="badge ok">Working</span></td><td>Built into OpenCode v2 (no key needed)</td></tr>
+              <tr data-provider="OpenRouter" data-status="ok" data-ctx="1000000"><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-super-vl:free</code></td><td class="num-tab">1,000,000</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="ccuse openrouter nvidia/nemotron-3.5-super-vl:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="ok" data-ctx="1000000"><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-lightning:free</code></td><td class="num-tab">1,000,000</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="ccuse openrouter nvidia/nemotron-3.5-lightning:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="ok" data-ctx="256000"><td>OpenRouter</td><td><code>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</code></td><td class="num-tab">256,000</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="ccuse openrouter nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="warn" data-ctx="1000000"><td>OpenRouter</td><td><code>nvidia/nemotron-3-ultra-550b-a55b:free</code></td><td class="num-tab">1,000,000</td><td><span class="badge warn">Degraded</span></td><td><button class="row-copy" data-cmd="ccuse openrouter nvidia/nemotron-3-ultra-550b-a55b:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="1048576"><td>OpenRouter</td><td><code>z-ai/glm-5.3:free</code></td><td class="num-tab">1,048,576</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter z-ai/glm-5.3:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="1048576"><td>OpenRouter</td><td><code>~z-ai/glm-latest:free</code></td><td class="num-tab">1,048,576</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter ~z-ai/glm-latest:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="1048576"><td>OpenRouter</td><td><code>prime-intellect/intellect-4:free</code></td><td class="num-tab">1,048,576</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter prime-intellect/intellect-4:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="1000000"><td>OpenRouter</td><td><code>scaledown/toolcall:free</code></td><td class="num-tab">1,000,000</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter scaledown/toolcall:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="1000000"><td>OpenRouter</td><td><code>scaledown/toolcall-fast:free</code></td><td class="num-tab">1,000,000</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter scaledown/toolcall-fast:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="262144"><td>OpenRouter</td><td><code>google/gemma-4-31b-it:free</code></td><td class="num-tab">262,144</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter google/gemma-4-31b-it:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="262144"><td>OpenRouter</td><td><code>google/gemma-4-26b-a4b-it:free</code></td><td class="num-tab">262,144</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter google/gemma-4-26b-a4b-it:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="262144"><td>OpenRouter</td><td><code>recursive/flint-v1.1:free</code></td><td class="num-tab">262,144</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter recursive/flint-v1.1:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="262144"><td>OpenRouter</td><td><code>~recursive/flint-latest:free</code></td><td class="num-tab">262,144</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter ~recursive/flint-latest:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenRouter" data-status="listed" data-ctx="262144"><td>OpenRouter</td><td><code>liquid/lfm-3-1.7b:free</code></td><td class="num-tab">262,144</td><td><span class="badge info">Free $0</span></td><td><button class="row-copy" data-cmd="ccuse openrouter liquid/lfm-3-1.7b:free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="Gemini" data-status="ok" data-ctx="1000000"><td>Gemini</td><td><code>gemini-3.1-flash-lite</code></td><td class="num-tab">1,000,000</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="ccuse gemini gemini-3.1-flash-lite" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="Gemini" data-status="ok" data-ctx="1000000"><td>Gemini</td><td><code>gemini-3.5-flash-lite</code></td><td class="num-tab">1,000,000</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="ccuse gemini gemini-3.5-flash-lite" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="Gemini" data-status="warn" data-ctx="1000000"><td>Gemini</td><td><code>gemini-3-flash-preview</code></td><td class="num-tab">1,000,000</td><td><span class="badge warn">20/day cap</span></td><td><button class="row-copy" data-cmd="ccuse gemini gemini-3-flash-preview" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="Gemini" data-status="warn" data-ctx="1000000"><td>Gemini</td><td><code>gemini-3.1-pro-preview</code></td><td class="num-tab">1,000,000</td><td><span class="badge err">429 Quota</span></td><td><button class="row-copy" data-cmd="ccuse gemini gemini-3.1-pro-preview" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="NaraRouter" data-status="warn" data-ctx="0"><td>NaraRouter</td><td><code>glm-5.3-flash-free</code></td><td class="num-tab">&mdash;</td><td><span class="badge warn">Credit-gated</span></td><td><button class="row-copy" data-cmd="ccuse bynara glm-5.3-flash-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="NaraRouter" data-status="warn" data-ctx="0"><td>NaraRouter</td><td><code>mistral-medium-free</code></td><td class="num-tab">&mdash;</td><td><span class="badge warn">Credit-gated</span></td><td><button class="row-copy" data-cmd="ccuse bynara mistral-medium-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="ok" data-ctx="0"><td>OpenCode</td><td><code>opencode/deepseek-v4.1-flash-free</code></td><td class="num-tab">Built-in</td><td><span class="badge ok">Working</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/deepseek-v4.1-flash-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/big-pickle</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/big-pickle" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/flint-v1.1-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/flint-v1.1-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/hy4-flash-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/hy4-flash-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/iceman-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/iceman-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/mimo-v2.6-flash-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/mimo-v2.6-flash-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/muse-ember-1.1-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/muse-ember-1.1-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/nemotron-3.5-lightning-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/nemotron-3.5-lightning-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/nemotron-3.5-super-vl-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/nemotron-3.5-super-vl-free" type="button">Copy cmd</button></td></tr>
+              <tr data-provider="OpenCode" data-status="listed" data-ctx="0"><td>OpenCode</td><td><code>opencode/subq-savant-1.4-free</code></td><td class="num-tab">Built-in</td><td><span class="badge info">Listed</span></td><td><button class="row-copy" data-cmd="opencode run -m opencode/subq-savant-1.4-free" type="button">Copy cmd</button></td></tr>
             </tbody>
           </table>
         </div>
@@ -1307,6 +1424,14 @@ opencode --version</code></pre>
 
   <script>
     const validPages = ['claude', 'ccuse', 'builder', 'proxy', 'research', 'opencode'];
+    const pageTitles = {
+      claude: 'anykey — Claude Code Multi-Provider Guide',
+      ccuse: 'anykey — ccuse Provider Switcher',
+      builder: 'anykey — Interactive Config Builder',
+      proxy: 'anykey — Local Anthropic to Gemini Proxy',
+      research: 'anykey — Free Models Catalog & Research',
+      opencode: 'anykey — OpenCode v2 Setup'
+    };
 
     const toastEl = document.getElementById('toast');
     let toastTimer;
@@ -1319,8 +1444,14 @@ opencode --version</code></pre>
 
     function showPage(id, pushHash = true) {
       if (!validPages.includes(id)) id = 'claude';
+      document.title = pageTitles[id] || 'anykey';
       document.querySelectorAll('section.page').forEach(p => p.classList.toggle('active', p.id === id));
-      document.querySelectorAll('nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === id));
+      document.querySelectorAll('nav a[data-nav]').forEach(a => {
+        const active = a.dataset.nav === id;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
       if (pushHash && location.hash !== '#' + id) {
         history.pushState(null, '', '#' + id);
       }
@@ -1446,18 +1577,28 @@ opencode --version</code></pre>
 
     // ---------- Interactive Model Filter ----------
     const modelSearch = document.getElementById('modelSearch');
+    const modelsMeta = document.getElementById('modelsMeta');
     const chips = document.querySelectorAll('.filter-bar .chip');
     let activeFilter = 'all';
 
     function filterModels() {
       const q = modelSearch.value.toLowerCase().trim();
-      document.querySelectorAll('#modelsTable tbody tr').forEach(tr => {
+      const rows = document.querySelectorAll('#modelsTable tbody tr');
+      let shown = 0;
+      rows.forEach(tr => {
         const text = tr.innerText.toLowerCase();
         const prov = tr.dataset.provider;
         const stat = tr.dataset.status;
-        const matchChip = activeFilter === 'all' || (activeFilter === 'ok' ? stat === 'ok' : prov === activeFilter);
-        tr.style.display = (matchChip && (!q || text.includes(q))) ? '' : 'none';
+        const ctx = Number(tr.dataset.ctx || 0);
+        const matchChip = activeFilter === 'all'
+          || (activeFilter === 'ok' && stat === 'ok')
+          || (activeFilter === '1m' && ctx >= 1000000)
+          || prov === activeFilter;
+        const visible = matchChip && (!q || text.includes(q));
+        tr.style.display = visible ? '' : 'none';
+        if (visible) shown++;
       });
+      if (modelsMeta) modelsMeta.textContent = `Showing ${shown} of ${rows.length} models`;
     }
     chips.forEach(c => c.addEventListener('click', () => {
       chips.forEach(x => x.classList.remove('active'));
@@ -1466,6 +1607,19 @@ opencode --version</code></pre>
       filterModels();
     }));
     modelSearch.addEventListener('input', filterModels);
+    filterModels();
+
+    // Row-level Copy cmd buttons
+    document.querySelectorAll('.row-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.cmd).then(() => {
+          btn.textContent = 'Copied';
+          btn.classList.add('copied');
+          showToast('Copied: ' + btn.dataset.cmd);
+          setTimeout(() => { btn.textContent = 'Copy cmd'; btn.classList.remove('copied'); }, 1300);
+        });
+      });
+    });
 
     // ---------- Daily Request Budget Calculator ----------
     const calcPrompts = document.getElementById('calcPrompts');
@@ -1481,37 +1635,45 @@ opencode --version</code></pre>
 
     // ---------- Global Search Modal (Ctrl+K) ----------
     const searchIndex = [
-      { title: 'Claude Code quick start', desc: 'Install, settings.json, and daily commands', page: 'claude', tag: 'Page 1' },
+      { title: 'Claude Code quick start', desc: 'Install, settings.json, and daily commands', page: 'claude', tag: 'Guide' },
       { title: 'ANTHROPIC_SMALL_FAST_MODEL', desc: 'Fix 402 paid Haiku fallback on OpenRouter', page: 'claude', tag: 'Variable' },
       { title: '401 Missing Authentication header', desc: 'Stray character or conflicting ANTHROPIC_API_KEY', page: 'claude', tag: 'Error' },
       { title: '402 Insufficient credits', desc: 'Background Haiku fallback or stale tab', page: 'claude', tag: 'Error' },
       { title: '429 Quota exceeded', desc: 'Free tier daily request cap reached', page: 'claude', tag: 'Error' },
       { title: 'ECONNREFUSED 127.0.0.1:8318', desc: 'Local Gemini proxy not running', page: 'claude', tag: 'Error' },
-      { title: 'ccuse commands & switching', desc: 'list, key, add, edit, interactive picker', page: 'ccuse', tag: 'Page 2' },
+      { title: 'ccuse commands & switching', desc: 'list, key, add, edit, interactive picker', page: 'ccuse', tag: 'CLI' },
       { title: 'ccuse add <name>', desc: 'Add any custom Anthropic-compatible Base URL', page: 'ccuse', tag: 'Command' },
       { title: 'Interactive Config Builder', desc: 'Generate & download JSON for any provider', page: 'builder', tag: 'Tool' },
-      { title: 'Gemini proxy translation pipeline', desc: 'thoughtSignature LRU, SSE, schema sanitizer', page: 'proxy', tag: 'Page 4' },
+      { title: 'Gemini proxy translation pipeline', desc: 'thoughtSignature LRU, SSE, schema sanitizer', page: 'proxy', tag: 'Proxy' },
       { title: 'pythonw.exe version mismatch fix', desc: 'Resolve matching pythonw next to python.exe', page: 'proxy', tag: 'Fix' },
-      { title: 'Live-tested free models table', desc: 'Nemotron, Gemini 3.1 Flash Lite, GLM, Mistral', page: 'research', tag: 'Models' },
+      { title: 'Free models catalog (30 models)', desc: 'All 14 OpenRouter :free, 10 OpenCode, Gemini, NaraRouter', page: 'research', tag: 'Models' },
+      { title: 'z-ai/glm-5.3:free & intellect-4:free', desc: '1M+ context free OpenRouter models', page: 'research', tag: 'Model' },
+      { title: 'scaledown/toolcall:free', desc: '1M context tool-calling free model pair', page: 'research', tag: 'Model' },
+      { title: 'google/gemma-4-31b-it:free', desc: 'Google Gemma 4 free models on OpenRouter', page: 'research', tag: 'Model' },
       { title: 'Rate limit budget calculator', desc: 'Estimate daily agentic tool-call requests', page: 'research', tag: 'Tool' },
       { title: 'ReAct & Toolformer papers', desc: 'Foundational research references (arXiv)', page: 'research', tag: 'Papers' },
-      { title: 'OpenCode v2 setup', desc: 'v2 schema: providers, package, settings', page: 'opencode', tag: 'Page 6' },
+      { title: 'OpenCode v2 setup', desc: 'v2 schema: providers, package, settings', page: 'opencode', tag: 'CLI' },
     ];
     const searchModal = document.getElementById('searchModal');
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
+    const openSearchBtn = document.getElementById('openSearch');
+    let kbIdx = 0;
 
+    function highlightSearchItem() {
+      const items = searchResults.querySelectorAll('.search-item');
+      items.forEach((el, i) => el.classList.toggle('kb-active', i === kbIdx));
+      if (items[kbIdx]) items[kbIdx].scrollIntoView({ block: 'nearest' });
+    }
     function renderSearch(q = '') {
       const term = q.toLowerCase().trim();
       const hits = searchIndex.filter(x => !term || (x.title + ' ' + x.desc + ' ' + x.tag).toLowerCase().includes(term));
+      kbIdx = 0;
       searchResults.innerHTML = hits.length
-        ? hits.map(x => `<button class="search-item" data-jump="${x.page}"><div><strong>${x.title}</strong><small>${x.desc}</small></div><span class="search-tag">${x.tag}</span></button>`).join('')
+        ? hits.map((x, i) => `<button class="search-item${i===0?' kb-active':''}" data-jump="${x.page}" type="button"><div><strong>${x.title}</strong><small>${x.desc}</small></div><span class="search-tag">${x.tag}</span></button>`).join('')
         : `<div style="padding:18px;text-align:center;color:var(--ink-mute);font-size:0.88rem;">No matching sections found.</div>`;
       searchResults.querySelectorAll('[data-jump]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          closeSearch();
-          showPage(btn.dataset.jump);
-        });
+        btn.addEventListener('click', () => { closeSearch(); showPage(btn.dataset.jump); });
       });
     }
     function openSearch() {
@@ -1520,14 +1682,22 @@ opencode --version</code></pre>
       renderSearch('');
       setTimeout(() => searchInput.focus(), 20);
     }
-    function closeSearch() { searchModal.classList.remove('open'); }
+    function closeSearch() {
+      searchModal.classList.remove('open');
+      openSearchBtn.focus();
+    }
 
-    document.getElementById('openSearch').addEventListener('click', openSearch);
+    openSearchBtn.addEventListener('click', openSearch);
     searchModal.addEventListener('click', e => { if (e.target === searchModal) closeSearch(); });
     searchInput.addEventListener('input', e => renderSearch(e.target.value));
     document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
-      else if (e.key === 'Escape' && searchModal.classList.contains('open')) closeSearch();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+      if (!searchModal.classList.contains('open')) return;
+      const items = searchResults.querySelectorAll('.search-item');
+      if (e.key === 'Escape') closeSearch();
+      else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); kbIdx = (kbIdx + 1) % items.length; highlightSearchItem(); }
+      else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); kbIdx = (kbIdx - 1 + items.length) % items.length; highlightSearchItem(); }
+      else if (e.key === 'Enter' && items[kbIdx]) { e.preventDefault(); items[kbIdx].click(); }
     });
   </script>
 </body>

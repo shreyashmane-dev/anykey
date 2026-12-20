@@ -12,6 +12,10 @@
 
 # Local Anthropic-to-Gemini Proxy (`gemini_proxy.py`)
 
+<p align="center">
+  <img src="../assets/proxy-bridge-art.jpg" alt="API protocol translator bridge illustration" width="100%" />
+</p>
+
 Because Google's Gemini API exposes `generateContent` / `streamGenerateContent` (and an OpenAI-compatible layer) rather than Anthropic's native `POST /v1/messages`, Claude Code cannot point directly at `generativelanguage.googleapis.com`.
 
 `proxy/gemini_proxy.py` bridges that gap cleanly on `http://127.0.0.1:8318` using only `fastapi`, `uvicorn`, and `httpx`.
