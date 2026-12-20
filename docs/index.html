@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code Multi-Provider Toolkit &amp; ccuse</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --coral: #e07b5a;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    header h1 { margin: 22px 0 6px; font-size: 2rem; }
+    header p { margin: 0 0 20px; color: var(--muted); }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    nav.tabs button {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    nav.tabs button:hover { color: var(--text); border-color: var(--cyan); }
+    nav.tabs button.active {
+      background: #1f2937;
+      color: var(--text);
+      border-color: var(--coral);
+      font-weight: 600;
+    }
+    section.page { display: none; }
+    section.page.active { display: block; animation: fade 0.18s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .callout {
+      border-left: 3px solid var(--coral);
+      background: #161b22;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    pre {
+      background: #090d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      position: relative;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+    }
+    code { font-family: Consolas, "Courier New", monospace; color: var(--cyan); }
+    pre code { color: #e6edf3; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--green); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    img.diagram { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin: 12px 0; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img src="../assets/hero-banner.jpg" alt="Claude Code Multi-Provider Setup Banner" />
+    </div>
+    <header>
+      <h1>Claude Code Multi-Provider Toolkit</h1>
+      <p>Interactive documentation for Claude Code on Windows, custom-built <code>ccuse</code>, the local Gemini translator proxy, research notes, and OpenCode v2.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="claude">1. Claude Code</button>
+      <button data-tab="ccuse">2. ccuse Switcher</button>
+      <button data-tab="proxy">3. Gemini Proxy</button>
+      <button data-tab="research">4. Providers &amp; Research</button>
+      <button data-tab="opencode">5. OpenCode v2</button>
+    </nav>
+
+    <section id="claude" class="page active">
+      <div class="callout">
+        <strong>Who built <code>ccuse</code>?</strong> Both <code>ccuse</code> and <code>gemini_proxy.py</code> are custom-built tools created directly in this repository — zero external dependencies for <code>ccuse</code>, zero hardcoded keys, and full transparency.
+      </div>
+      <h2>Why This Exists</h2>
+      <p>Claude Code speaks Anthropic's native <code>/v1/messages</code> API. Using OpenRouter, NaraRouter, custom gateways, or Google Gemini on Windows usually requires manual JSON editing, careful <code>Bearer</code> vs <code>x-api-key</code> setup, and stateful protocol translation for Gemini tool calls.</p>
+      <img class="diagram" src="../assets/architecture.svg" alt="Architecture Diagram" />
+      <h2>Quick Start</h2>
+      <pre><button class="copy-btn">Copy</button><code>powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+ccuse key openrouter
+ccuse openrouter
+claude</code></pre>
+      <details>
+        <summary>Essential Claude Code Commands</summary>
+        <table>
+          <tr><th>Command</th><th>Purpose</th></tr>
+          <tr><td><code>claude</code></td><td>Start interactive session</td></tr>
+          <tr><td><code>claude --continue</code></td><td>Resume last session (use after <code>ccuse</code>)</td></tr>
+          <tr><td><code>/status</code></td><td>Verify active base URL and model</td></tr>
+          <tr><td><code>/model &lt;id&gt;</code></td><td>Switch model on the active provider</td></tr>
+          <tr><td><code>/logout</code></td><td>Sign out of Claude.ai subscription</td></tr>
+          <tr><td><code>Shift + Tab</code></td><td>Cycle permission modes (auto / accept edits / normal)</td></tr>
+        </table>
+      </details>
+    </section>
+
+    <section id="ccuse" class="page">
+      <h2><code>ccuse</code> — Instant Provider Switcher</h2>
+      <p>Works identically in CMD, PowerShell, VS Code Terminal, and Windows Terminal. Stores profiles in <code>%USERPROFILE%\.claude\providers.json</code> (never committed).</p>
+      <img class="diagram" src="../assets/ccuse-terminal.svg" alt="ccuse Terminal Preview" />
+      <table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><code>ccuse</code></td><td>Interactive numbered picker</td></tr>
+        <tr><td><code>ccuse list</code></td><td>List providers, URLs, models, and key status</td></tr>
+        <tr><td><code>ccuse openrouter</code></td><td>Switch to OpenRouter (stops Gemini proxy if running)</td></tr>
+        <tr><td><code>ccuse gemini</code></td><td>Switch to Gemini and start local proxy silently</td></tr>
+        <tr><td><code>ccuse &lt;provider&gt; &lt;model&gt;</code></td><td>Switch provider and override model at once</td></tr>
+        <tr><td><code>ccuse key &lt;provider&gt;</code></td><td>Masked key input (reports character count)</td></tr>
+        <tr><td><code>ccuse add &lt;name&gt;</code></td><td>Add any new Anthropic-compatible Base URL</td></tr>
+        <tr><td><code>ccuse edit</code></td><td>Open <code>providers.json</code> in Notepad</td></tr>
+      </table>
+    </section>
+
+    <section id="proxy" class="page">
+      <h2>Local Anthropic &rarr; Gemini Proxy</h2>
+      <p>Listens strictly on <code>http://127.0.0.1:8318</code> and translates Anthropic <code>/v1/messages</code> (streaming &amp; non-streaming) to Google Gemini <code>generateContent</code> / SSE.</p>
+      <div class="card">
+        <ul>
+          <li><strong>Header-auth security:</strong> reads your Gemini key per request from <code>Authorization: Bearer</code> — no Windows env var needed.</li>
+          <li><strong><code>thoughtSignature</code> LRU cache:</strong> preserves multi-turn Gemini 3.x tool-calling state across turns.</li>
+          <li><strong>JSON Schema sanitizer:</strong> strips unsupported keywords and normalizes union/nullable schemas.</li>
+          <li><strong>Windows <code>pythonw.exe</code> fix:</strong> resolves <code>pythonw.exe</code> from the exact same install folder as <code>python.exe</code>.</li>
+        </ul>
+      </div>
+      <pre><button class="copy-btn">Copy</button><code>pip install fastapi uvicorn httpx
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\start-gemini-proxy.ps1" -Wait</code></pre>
+    </section>
+
+    <section id="research" class="page">
+      <h2>Providers, Rate Limits &amp; Research Notes</h2>
+      <table>
+        <tr><th>Provider</th><th>Native <code>/v1/messages</code></th><th>Proxy Needed</th><th>Free-Tier Notes</th></tr>
+        <tr><td>OpenRouter</td><td>Yes</td><td>No</td><td>20 RPM / 50 RPD (&lt; $10 credits) or 1,000 RPD ($10+)</td></tr>
+        <tr><td>NaraRouter</td><td>Yes</td><td>No</td><td>Account credit / tier limits apply</td></tr>
+        <tr><td>Google Gemini</td><td>No</td><td>Yes</td><td><code>gemini-3-flash-preview</code> = 20 RPD Free Tier; <code>3.1-flash-lite</code> higher</td></tr>
+      </table>
+      <div class="callout">
+        <strong>Privacy:</strong> Free-tier trial endpoints (including NVIDIA free endpoints on OpenRouter) may log prompts/outputs. Do not send secrets or confidential code.
+      </div>
+      <h3>References</h3>
+      <ul>
+        <li><a style="color:var(--cyan)" href="https://code.claude.com/docs/en/model-config">Claude Code Model Config Docs</a></li>
+        <li><a style="color:var(--cyan)" href="https://code.claude.com/docs/en/auto-mode-classifier-billing">Auto-Mode Classifier Billing</a></li>
+        <li><a style="color:var(--cyan)" href="https://openrouter.ai/models">OpenRouter Models &amp; Pricing</a></li>
+        <li><a style="color:var(--cyan)" href="https://arxiv.org/abs/2210.03629">ReAct (Yao et al., 2022) — arXiv:2210.03629</a></li>
+        <li><a style="color:var(--cyan)" href="https://arxiv.org/abs/2302.04761">Toolformer (Schick et al., 2023) — arXiv:2302.04761</a></li>
+      </ul>
+    </section>
+
+    <section id="opencode" class="page">
+      <h2>OpenCode v2 Setup</h2>
+      <p>Companion open-source CLI with built-in free models and custom OpenAI-compatible provider support.</p>
+      <pre><button class="copy-btn">Copy</button><code>npm install -g @opencode/cli
+opencode --version
+opencode models
+opencode</code></pre>
+      <p>Config location: <code>%USERPROFILE%\.config\opencode\opencode.json</code> (v2 uses <code>providers</code>, <code>package</code>, and <code>settings</code>).</p>
+    </section>
+
+    <footer>
+      MIT License &middot; Never commit <code>settings.json</code>, <code>providers.json</code>, or <code>opencode.json</code> containing real API keys.
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('nav.tabs button');
+    const pages = document.querySelectorAll('section.page');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        pages.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.parentElement.querySelector('code').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy', 1400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

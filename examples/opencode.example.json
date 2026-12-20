@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
+  "providers": {
+    "bynara": {
+      "name": "NaraRouter",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "https://router.bynara.id/v1",
+        "apiKey": "sk-nry-YOUR_NARAROUTER_API_KEY"
+      },
+      "models": {
+        "glm-5.3-flash-free": {
+          "name": "GLM 5.3 Flash (Free)"
+        },
+        "mistral-medium-free": {
+          "name": "Mistral Medium (Free)"
+        }
+      }
+    }
+  }
+}

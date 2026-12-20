@@ -1,0 +1,14 @@
+# Secrets & local runtime state (NEVER commit real keys!)
+settings.json
+providers.json
+opencode.json
+.env
+.env.*
+*.key
+*.pem
+*.dpapi
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

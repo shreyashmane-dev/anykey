@@ -1,0 +1,29 @@
+{
+  "openrouter": {
+    "baseUrl": "https://openrouter.ai/api",
+    "apiKey": "sk-or-v1-YOUR_OPENROUTER_API_KEY",
+    "authMode": "bearer",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "opusModel": "nvidia/nemotron-3.5-super-vl:free",
+    "fastModel": "nvidia/nemotron-3.5-lightning:free",
+    "proxy": false
+  },
+  "bynara": {
+    "baseUrl": "https://router.bynara.id",
+    "apiKey": "sk-nry-YOUR_NARAROUTER_API_KEY",
+    "authMode": "bearer",
+    "model": "glm-5.3-flash-free",
+    "opusModel": "mistral-medium-free",
+    "fastModel": "glm-5.3-flash-free",
+    "proxy": false
+  },
+  "gemini": {
+    "baseUrl": "http://127.0.0.1:8318",
+    "apiKey": "YOUR_GEMINI_API_KEY",
+    "authMode": "bearer",
+    "model": "gemini-3.1-flash-lite",
+    "opusModel": "gemini-3.1-flash-lite",
+    "fastModel": "gemini-3.1-flash-lite",
+    "proxy": true
+  }
+}
