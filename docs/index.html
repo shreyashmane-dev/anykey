@@ -763,6 +763,165 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    [data-theme="dark"] {
+      --canvas: #090C12;
+      --surface: #111622;
+      --surface-alt: #182032;
+      --hairline: #232D42;
+      --hairline-strong: #32405C;
+
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --ink-mute: #94A3B8;
+
+      --indigo-soft: rgba(83, 58, 253, 0.2);
+      --indigo-border: rgba(129, 140, 248, 0.42);
+      --indigo-deep: #A5B4FC;
+
+      --ruby-soft: rgba(234, 34, 97, 0.18);
+      --ruby-border: rgba(244, 114, 182, 0.38);
+      --ruby-deep: #F9A8D4;
+
+      --sky-soft: rgba(2, 132, 199, 0.2);
+      --sky-border: rgba(56, 189, 248, 0.4);
+      --sky-deep: #7DD3FC;
+
+      --emerald-soft: rgba(5, 150, 105, 0.18);
+      --emerald-border: rgba(52, 211, 153, 0.38);
+      --emerald-deep: #6EE7B7;
+
+      --amber-soft: rgba(217, 119, 6, 0.2);
+      --amber-border: rgba(251, 191, 36, 0.38);
+      --amber-deep: #FCD34D;
+
+      --violet-soft: rgba(124, 58, 237, 0.2);
+      --violet-border: rgba(167, 139, 250, 0.4);
+      --violet-deep: #C4B5FD;
+
+      --red-soft: rgba(220, 38, 38, 0.2);
+      --red-border: rgba(248, 113, 113, 0.4);
+      --red-deep: #FCA5A5;
+
+      --code-bg: #05080F;
+      --code-bar: #0F172A;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.38);
+      --shadow-pop: 0 20px 52px rgba(0, 0, 0, 0.52);
+    }
+    [data-theme="dark"] .topbar { background: rgba(13, 17, 26, 0.88); }
+    [data-theme="dark"] .mobile-nav { background: rgba(13, 17, 26, 0.94); }
+    [data-theme="dark"] .side-foot,
+    [data-theme="dark"] .kbd,
+    [data-theme="dark"] .filter-bar input,
+    [data-theme="dark"] .chip,
+    [data-theme="dark"] .modal { background: var(--surface); color: var(--ink); }
+    [data-theme="dark"] .side-nav a:not(.active):hover { background: var(--surface); }
+    [data-theme="dark"] .callout { background: linear-gradient(135deg, rgba(83, 58, 253, 0.16), rgba(234, 34, 97, 0.14)); }
+    [data-theme="dark"] .callout.warn { background: linear-gradient(135deg, rgba(217, 119, 6, 0.16), rgba(220, 38, 38, 0.12)); }
+    [data-theme="dark"] .callout.ok { background: linear-gradient(135deg, rgba(5, 150, 105, 0.16), rgba(2, 132, 199, 0.14)); }
+    [data-theme="dark"] .field select, [data-theme="dark"] .field input { background: var(--surface-alt); color: var(--ink); }
+    [data-theme="dark"] .modal-input-wrap input { background: transparent; color: var(--ink); }
+    [data-theme="dark"] .btn-action.secondary { background: var(--surface-alt); color: var(--ink); }
+    [data-theme="dark"] .row-copy { background: var(--surface-alt); color: var(--ink-2); }
+    [data-theme="dark"] .gh-btn { background: var(--indigo); }
+    [data-theme="dark"] .gh-btn:hover { background: #6D5CFF; }
+
+    /* Scroll progress bar */
+    .progress-bar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 61;
+      background: linear-gradient(90deg, #533AFD 0%, #EA2261 50%, #38BDF8 100%);
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    /* Theme toggle button */
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms var(--ease-out);
+    }
+    .theme-btn:active { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .theme-btn:hover { border-color: var(--indigo); color: var(--indigo-deep); }
+    }
+
+    /* Right-side Table of Contents */
+    aside.toc {
+      position: sticky;
+      top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h));
+      overflow-y: auto;
+      padding: 28px 16px 28px 10px;
+      display: none;
+    }
+    .toc-title { font-size: 0.72rem; font-weight: 700; color: var(--ink-mute); margin-bottom: 10px; padding-left: 10px; }
+    .toc-list { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--hairline); }
+    .toc-list a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-mute);
+      padding: 5px 10px;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+    .toc-list a.active { color: var(--indigo-deep); border-left-color: var(--indigo); font-weight: 700; }
+    @media (min-width: 1260px) {
+      .shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 210px; }
+      aside.toc { display: block; }
+    }
+
+    /* JSON syntax tokens inside Config Builder */
+    .tok-k { color: #7DD3FC; }
+    .tok-s { color: #86EFAC; }
+    .tok-b { color: #FCD34D; }
+    .tok-p { color: #94A3B8; }
+
+    /* Pair copy button */
+    .pair-cmd { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Back-to-top floating button */
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 68px;
+      z-index: 90;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms var(--ease-out), border-color 140ms ease;
+    }
+    .to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .to-top:active { transform: scale(0.93); }
+    @media (hover: hover) and (pointer: fine) {
+      .to-top:hover { border-color: var(--indigo); }
+    }
+
+    /* Empty table state */
+    .empty-row td { text-align: center; padding: 26px 16px; color: var(--ink-mute); }
+
     @media (max-width: 980px) {
       .mesh-hero { grid-template-columns: 1fr; padding: 28px 22px; }
     }
@@ -801,6 +960,9 @@
     </button>
 
     <div class="top-actions">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <a class="gh-btn" href="https://github.com/shreyashmane-dev/anykey" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
@@ -809,6 +971,7 @@
       </a>
     </div>
   </header>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
   <!-- Mobile Strip -->
   <nav class="mobile-nav" aria-label="Pages">
@@ -1227,21 +1390,25 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
             <div class="icon-tile indigo">&#9733;</div>
             <div class="card-title">Balanced Free (OpenRouter)</div>
             <p>Main: <code>nvidia/nemotron-3.5-super-vl:free</code><br />Fast: <code>nvidia/nemotron-3.5-lightning:free</code><br />1M context, live-verified in Claude Code.</p>
+            <button class="row-copy pair-cmd" data-cmd="ccuse openrouter nvidia/nemotron-3.5-super-vl:free" type="button">Copy switch command</button>
           </div>
           <div class="card">
             <div class="icon-tile violet">&#9889;</div>
             <div class="card-title">Tool-Calling Free (OpenRouter)</div>
             <p>Main: <code>scaledown/toolcall:free</code><br />Fast: <code>scaledown/toolcall-fast:free</code><br />1M context tuned for agentic loops.</p>
+            <button class="row-copy pair-cmd" data-cmd="ccuse openrouter scaledown/toolcall:free" type="button">Copy switch command</button>
           </div>
           <div class="card">
             <div class="icon-tile sky">&#128268;</div>
             <div class="card-title">Google Gemini Direct (Local Proxy)</div>
             <p>Main &amp; Fast: <code>gemini-3.1-flash-lite</code><br />Higher daily cap than <code>gemini-3-flash-preview</code> (20 RPD).</p>
+            <button class="row-copy pair-cmd" data-cmd="ccuse gemini gemini-3.1-flash-lite" type="button">Copy switch command</button>
           </div>
           <div class="card">
             <div class="icon-tile amber">&#128187;</div>
             <div class="card-title">Zero-Key Fallback (OpenCode v2)</div>
             <p>Model: <code>opencode/deepseek-v4.1-flash-free</code><br />Built directly into OpenCode — no API key needed.</p>
+            <button class="row-copy pair-cmd" data-cmd="opencode run -m opencode/deepseek-v4.1-flash-free" type="button">Copy run command</button>
           </div>
         </div>
 
@@ -1406,7 +1573,15 @@ opencode --version</code></pre>
       </section>
 
     </main>
+
+    <!-- Right-side Table of Contents (wide desktops) -->
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-list" id="tocList"></nav>
+    </aside>
   </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 
   <!-- Search Modal (Ctrl+K) -->
   <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
@@ -1456,7 +1631,74 @@ opencode --version</code></pre>
         history.pushState(null, '', '#' + id);
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
+      buildToc(id);
+      updateScrollUI();
     }
+
+    // ---------- Theme Toggle (Light / Dark) ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunSvg = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeIcon.innerHTML = t === 'dark' ? sunSvg : moonSvg;
+      try { localStorage.setItem('anykey_theme', t); } catch {}
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem('anykey_theme') || 'light'; } catch {}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+    });
+
+    // ---------- Scroll Progress, Back-to-Top & TOC Scroll Spy ----------
+    const progressBar = document.getElementById('progressBar');
+    const toTopBtn = document.getElementById('toTop');
+    const tocList = document.getElementById('tocList');
+
+    function buildToc(pageId) {
+      if (!tocList) return;
+      const section = document.getElementById(pageId);
+      if (!section) return;
+      const headings = section.querySelectorAll('h2');
+      tocList.innerHTML = '';
+      headings.forEach((h, i) => {
+        if (!h.id) h.id = `${pageId}-sec-${i + 1}`;
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          const y = h.getBoundingClientRect().top + window.scrollY - 82;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        });
+        if (i === 0) a.classList.add('active');
+        tocList.appendChild(a);
+      });
+    }
+
+    function updateScrollUI() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (toTopBtn) toTopBtn.classList.toggle('show', window.scrollY > 360);
+
+      // Scroll-spy active heading inside TOC
+      if (tocList) {
+        const links = tocList.querySelectorAll('a');
+        let current = null;
+        links.forEach(a => {
+          const target = document.getElementById(a.getAttribute('href').slice(1));
+          if (target && target.getBoundingClientRect().top <= 130) current = a;
+        });
+        links.forEach(a => a.classList.toggle('active', a === (current || links[0])));
+      }
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     document.querySelectorAll('[data-nav]').forEach(el => {
       el.addEventListener('click', e => {
@@ -1551,7 +1793,14 @@ opencode --version</code></pre>
       }
 
       bFilename.textContent = fname;
-      bOutput.textContent = JSON.stringify(obj, null, 2);
+      const rawJson = JSON.stringify(obj, null, 2);
+      bOutput.dataset.raw = rawJson;
+      const esc = rawJson.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      bOutput.innerHTML = esc.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|([{}\[\],:])/g, (m, str, colon, bool, punct) => {
+        if (str) return colon ? `<span class="tok-k">${str}</span><span class="tok-p">${colon}</span>` : `<span class="tok-s">${str}</span>`;
+        if (bool) return `<span class="tok-b">${bool}</span>`;
+        return `<span class="tok-p">${punct}</span>`;
+      });
       bCmd.textContent = pName === 'custom'
         ? `ccuse add mygateway\nccuse mygateway ${model}\nclaude`
         : `ccuse key ${pName}\nccuse ${pName} ${model}\nclaude`;
@@ -1583,7 +1832,10 @@ opencode --version</code></pre>
 
     function filterModels() {
       const q = modelSearch.value.toLowerCase().trim();
-      const rows = document.querySelectorAll('#modelsTable tbody tr');
+      const tbody = document.querySelector('#modelsTable tbody');
+      const existingEmpty = tbody.querySelector('.empty-row');
+      if (existingEmpty) existingEmpty.remove();
+      const rows = tbody.querySelectorAll('tr');
       let shown = 0;
       rows.forEach(tr => {
         const text = tr.innerText.toLowerCase();
@@ -1598,6 +1850,18 @@ opencode --version</code></pre>
         tr.style.display = visible ? '' : 'none';
         if (visible) shown++;
       });
+      if (shown === 0) {
+        const tr = document.createElement('tr');
+        tr.className = 'empty-row';
+        tr.innerHTML = '<td colspan="5">No models match this filter. <button class="row-copy" id="resetModelsBtn" type="button">Reset filters</button></td>';
+        tbody.appendChild(tr);
+        document.getElementById('resetModelsBtn').addEventListener('click', () => {
+          modelSearch.value = '';
+          activeFilter = 'all';
+          chips.forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
+          filterModels();
+        });
+      }
       if (modelsMeta) modelsMeta.textContent = `Showing ${shown} of ${rows.length} models`;
     }
     chips.forEach(c => c.addEventListener('click', () => {
