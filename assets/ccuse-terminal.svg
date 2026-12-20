@@ -1,29 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-label="Sample terminal preview showing ccuse switching providers safely with masked output">
-  <rect width="880" height="310" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
-  <!-- Window bar -->
-  <rect width="880" height="36" rx="14" fill="#161b22"/>
-  <rect y="20" width="880" height="16" fill="#161b22"/>
-  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
-  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
-  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
-  <text x="440" y="23" text-anchor="middle" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Command Prompt — ccuse</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" width="880" height="318" role="img" aria-label="Terminal preview showing ccuse switching providers">
+  <rect width="880" height="318" rx="14" fill="#0a0e14" stroke="#252d3a" stroke-width="1.5"/>
+  <rect width="880" height="38" rx="14" fill="#141922"/>
+  <rect y="22" width="880" height="16" fill="#141922"/>
+  <line x1="0" y1="38" x2="880" y2="38" stroke="#252d3a" stroke-width="1"/>
+  <circle cx="22" cy="19" r="5.5" fill="#ff5f56"/>
+  <circle cx="42" cy="19" r="5.5" fill="#ffbd2e"/>
+  <circle cx="62" cy="19" r="5.5" fill="#27c93f"/>
+  <text x="440" y="23" text-anchor="middle" fill="#7d8590" font-family="Consolas, monospace" font-size="12">Command Prompt — ccuse</text>
 
-  <!-- Terminal lines -->
   <g font-family="Consolas, 'Courier New', monospace" font-size="13">
-    <text x="26" y="70" fill="#34d399">C:\Users\you&gt;</text>
-    <text x="142" y="70" fill="#f0f6fc">ccuse</text>
+    <text x="26" y="72"><tspan fill="#34d399">C:\Users\you&gt; </tspan><tspan fill="#f0f6fc">ccuse</tspan></text>
 
-    <text x="26" y="96" fill="#8b949e">Saved Claude Code providers:</text>
-    <text x="26" y="118" fill="#c9d1d9">  1. bynara      https://router.bynara.id    model=glm-5.3-flash-free  (key OK)</text>
-    <text x="26" y="140" fill="#38bdf8">  2. openrouter  https://openrouter.ai/api   model=nvidia/nemotron-3.5-super-vl:free  (key OK) [ACTIVE]</text>
-    <text x="26" y="162" fill="#c9d1d9">  3. gemini      http://127.0.0.1:8318       model=gemini-3.1-flash-lite  (key OK)</text>
+    <text x="26" y="102" fill="#7d8590">Saved Claude Code providers:</text>
+    <text x="26" y="126" fill="#c9d1d9">  1. bynara      https://router.bynara.id   glm-5.3-flash-free  (key OK)</text>
+    <text x="26" y="150" fill="#38bdf8">  2. openrouter  https://openrouter.ai/api  nemotron-3.5-super-vl:free  [ACTIVE]</text>
+    <text x="26" y="174" fill="#c9d1d9">  3. gemini      http://127.0.0.1:8318      gemini-3.1-flash-lite  (key OK)</text>
 
-    <text x="26" y="192" fill="#f0f6fc">Pick provider number or name (Enter to cancel): </text>
-    <text x="415" y="192" fill="#fbbf24">2</text>
-    <text x="26" y="216" fill="#34d399">Switched Claude Code to: openrouter</text>
-    <text x="26" y="238" fill="#8b949e">  Base URL : https://openrouter.ai/api</text>
-    <text x="26" y="260" fill="#8b949e">  Model    : nvidia/nemotron-3.5-super-vl:free</text>
-    <text x="26" y="284" fill="#34d399">C:\Users\you&gt;</text>
-    <text x="142" y="284" fill="#f0f6fc">claude --continue</text>
+    <text x="26" y="208"><tspan fill="#f0f6fc">Pick provider number or name (Enter to cancel): </tspan><tspan fill="#fbbf24" font-weight="700">2</tspan></text>
+    <text x="26" y="234" fill="#34d399">Switched Claude Code to: openrouter</text>
+    <text x="26" y="256" fill="#7d8590">  Base URL : https://openrouter.ai/api</text>
+    <text x="26" y="276" fill="#7d8590">  Model    : nvidia/nemotron-3.5-super-vl:free</text>
+    <text x="26" y="300"><tspan fill="#34d399">C:\Users\you&gt; </tspan><tspan fill="#f0f6fc">claude</tspan></text>
   </g>
 </svg>
