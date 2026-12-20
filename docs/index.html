@@ -4,7 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>anykey — Multi-Provider Toolkit for Claude Code, Gemini &amp; OpenCode</title>
-  <meta name="description" content="Complete Windows multi-provider toolkit and interactive config builder for Claude Code, ccuse, local Gemini proxy, OpenRouter, NaraRouter, and OpenCode v2." />
+  <meta name="description" content="Use OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible API key with Claude Code and OpenCode v2 on Windows. Includes custom ccuse switcher, local Gemini proxy, 30 live-verified free models, and interactive Config Builder." />
+  <meta name="keywords" content="Claude Code, ccuse, OpenRouter, Gemini API, Anthropic proxy, OpenCode v2, free LLM models, Nemotron, GLM 5.3, Windows developer tools, multi-provider CLI" />
+  <meta name="author" content="shreyashmane-dev" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#533AFD" />
+  <link rel="canonical" href="https://shreyashmane-dev.github.io/anykey/" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://shreyashmane-dev.github.io/anykey/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs-full.txt" href="https://shreyashmane-dev.github.io/anykey/llms-full.txt" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="anykey" />
+  <meta property="og:title" content="anykey — Use any API key with Claude Code, Gemini &amp; OpenCode" />
+  <meta property="og:description" content="Switch Claude Code between OpenRouter, NaraRouter, Google Gemini, and custom gateways in one command. Includes ccuse, local Gemini proxy, 30 free models, and Config Builder." />
+  <meta property="og:url" content="https://shreyashmane-dev.github.io/anykey/" />
+  <meta property="og:image" content="https://shreyashmane-dev.github.io/anykey/assets/hero-banner.jpg" />
+  <meta property="og:image:alt" content="anykey multi-provider routing architecture for AI coding CLIs" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="anykey — Use any API key with Claude Code, Gemini &amp; OpenCode" />
+  <meta name="twitter:description" content="Windows multi-provider switcher (ccuse), local Anthropic-to-Gemini proxy, 30 live-verified free models, and interactive JSON Config Builder." />
+  <meta name="twitter:image" content="https://shreyashmane-dev.github.io/anykey/assets/hero-banner.jpg" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage (SEO & LLM Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "anykey",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://shreyashmane-dev.github.io/anykey/",
+        "downloadUrl": "https://github.com/shreyashmane-dev/anykey",
+        "description": "Multi-provider routing toolkit for Claude Code, custom-built ccuse switcher, local Anthropic-to-Gemini proxy, and OpenCode v2.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "shreyashmane-dev", "url": "https://github.com/shreyashmane-dev" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Was ccuse built in this repository or is it a third-party package?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Both ccuse and gemini_proxy.py are custom-built tools created directly inside the anykey repository. ccuse uses only Python's standard library with zero external dependencies." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does OpenRouter return 402 Insufficient credits on a free model?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Claude Code may fall back to paid claude-haiku-* for background tasks if ANTHROPIC_SMALL_FAST_MODEL is unset, or you may be continuing inside an old tab opened before switching. The latest ccuse.py sets both ANTHROPIC_SMALL_FAST_MODEL and top-level settings.model — close the old tab and start a fresh claude session." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Gemini need a local proxy with Claude Code?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Claude Code speaks only Anthropic's POST /v1/messages protocol, while Google Gemini uses generateContent and SSE. proxy/gemini_proxy.py translates requests locally on 127.0.0.1:8318 with thoughtSignature preservation and JSON Schema sanitization." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which free OpenRouter models work best with Claude Code?",
+            "acceptedAnswer": { "@type": "Answer", "text": "nvidia/nemotron-3.5-super-vl:free (1M context) paired with nvidia/nemotron-3.5-lightning:free for the fast/small slot is live-verified working. scaledown/toolcall:free and z-ai/glm-5.3:free are also listed at $0/$0." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will Claude Code still work if I close my editor or stop the proxy?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes for direct Anthropic-compatible providers such as OpenRouter, NaraRouter, or custom gateways. Only the Gemini profile requires gemini_proxy.py running on 127.0.0.1:8318." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fix 401 Missing Authentication header on OpenRouter?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Check for a stray extra character typed before pasting into a hidden prompt (OpenRouter keys start with sk-or-v1- and are typically 73 characters) and ensure ANTHROPIC_API_KEY is empty when using ANTHROPIC_AUTH_TOKEN." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are free-tier prompts private?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Many free trial endpoints (including free NVIDIA endpoints on OpenRouter) may log prompts and outputs for security and product improvement. Never send API keys, passwords, or confidential production code." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23533AFD'/%3E%3Cstop offset='1' stop-color='%23EA2261'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1113,7 +1197,11 @@ claude</code></pre>
           </table>
         </div>
 
-        <h2>Interactive error &amp; troubleshooting lookup</h2>
+        <h2>Frequently Asked Questions &amp; Troubleshooting</h2>
+        <details>
+          <summary>Was <code>ccuse</code> built here or is it a third-party package?</summary>
+          <div class="details-body">Both <code>ccuse</code> and <code>gemini_proxy.py</code> are custom tools written directly inside this repository — not external npm/pip packages. <code>ccuse</code> uses only Python's standard library, so there is zero supply-chain bloat or telemetry.</div>
+        </details>
         <details>
           <summary>HTTP 401 — Missing Authentication header</summary>
           <div class="details-body">Usually a stray character typed before pasting into a hidden prompt (e.g., OpenRouter keys start with <code>sk-or-v1-</code>, typically 73 chars) or a non-empty <code>ANTHROPIC_API_KEY</code> conflicting with <code>ANTHROPIC_AUTH_TOKEN</code>. Run <code>ccuse key openrouter</code> — it prints the saved character count so typos stand out immediately.</div>
@@ -1139,8 +1227,32 @@ claude</code></pre>
           <div class="details-body">Only occurs when <code>gemini</code> is active and the local proxy isn't running. Run <code>ccuse gemini</code> to start it silently, or inspect <code>%USERPROFILE%\.claude\gemini_proxy.log</code>.</div>
         </details>
         <details>
-          <summary>Auto-mode classifier notice on third-party gateways</summary>
+          <summary>Why doesn't <code>/model</code> permanently replace my default model?</summary>
+          <div class="details-body">Claude Code prioritizes the <code>ANTHROPIC_MODEL</code> environment variable in <code>settings.json</code> over the saved top-level <code>model</code> field. Use <code>ccuse &lt;provider&gt; &lt;model&gt;</code> to update both cleanly at once.</div>
+        </details>
+        <details>
+          <summary>Why does Gemini need a local proxy while OpenRouter doesn't?</summary>
+          <div class="details-body">OpenRouter and NaraRouter natively expose Anthropic's <code>POST /v1/messages</code> endpoint. Google Gemini exposes <code>generateContent</code> instead, so <code>proxy/gemini_proxy.py</code> translates requests, tool calls, and SSE events locally on <code>127.0.0.1:8318</code>.</div>
+        </details>
+        <details>
+          <summary>Do I need to store API keys in Windows Environment Variables?</summary>
+          <div class="details-body">No. Both <code>ccuse</code> and the header-auth <code>gemini_proxy.py</code> keep keys inside your user-scoped <code>~/.claude/providers.json</code> and <code>~/.claude/settings.json</code>. Changing a key takes effect immediately without editing Windows env vars.</div>
+        </details>
+        <details>
+          <summary>Will Claude Code still work if I close my editor or stop the proxy?</summary>
+          <div class="details-body"><strong>Yes</strong> for direct providers (<code>openrouter</code>, <code>bynara</code>, or custom Anthropic-compatible URLs) — no background server runs at all. Only the <code>gemini</code> profile needs <code>gemini_proxy.py</code> running on <code>127.0.0.1:8318</code>.</div>
+        </details>
+        <details>
+          <summary>How do I resume my exact conversation after switching providers?</summary>
+          <div class="details-body">Run <code>ccuse &lt;new-provider&gt;</code>, exit the old Claude Code tab, then run <code>claude --continue</code> (or <code>claude --resume &lt;session-id&gt;</code>) — your full thread picks up on the new provider.</div>
+        </details>
+        <details>
+          <summary>What is the auto-mode classifier notice on third-party gateways?</summary>
           <div class="details-body">Informational banner stating third-party gateways aren't eligible for free auto-mode classifier billing. Press <strong>Enter</strong> to proceed, or press <strong>Shift + Tab</strong> to switch permission mode.</div>
+        </details>
+        <details>
+          <summary>Are free-tier prompts logged or used for training?</summary>
+          <div class="details-body">Many free trial endpoints (including NVIDIA's free endpoints on OpenRouter) may log inputs and outputs for security and product improvement. Never send secrets, credentials, or confidential production code to free tiers.</div>
         </details>
 
         <h2>Security &amp; key hygiene checklist</h2>
@@ -1163,6 +1275,11 @@ claude</code></pre>
           <h1><code>ccuse</code> provider switcher</h1>
           <p class="lead">Zero-dependency Python CLI built in this repository. Manage all your API keys, custom base URLs, and model overrides from one private file and switch in one command.</p>
         </div>
+
+        <figure class="art-card">
+          <img src="assets/ccuse-workflow-art.jpg" alt="Minimalist 3D illustration of a tactile provider switcher dial connected to three translucent API key modules" />
+          <figcaption>One command swaps Base URL, auth mode, main/fast model slots, and local proxy lifecycle atomically.</figcaption>
+        </figure>
 
         <img class="diagram" src="assets/ccuse-terminal.svg" alt="Command prompt preview showing ccuse switching providers" />
 
@@ -1508,6 +1625,11 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
           <h1>OpenCode v2 setup on Windows</h1>
           <p class="lead">OpenCode (<code>@opencode/cli</code> from <code>anomalyco/opencode</code>) includes built-in free models and supports custom OpenAI-compatible gateways via its v2 schema.</p>
         </div>
+
+        <figure class="art-card">
+          <img src="assets/opencode-terminal-art.jpg" alt="Minimalist 3D illustration of an amber and deep-navy glass terminal window" />
+          <figcaption>Built-in free fallback models plus custom OpenAI-compatible provider routing in <code>opencode.json</code>.</figcaption>
+        </figure>
 
         <h2>Install globally</h2>
         <div class="code-box">

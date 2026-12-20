@@ -1,0 +1,96 @@
+# anykey — Complete Documentation (LLM / Agent Context)
+
+Source: https://github.com/shreyashmane-dev/anykey
+Live Docs: https://shreyashmane-dev.github.io/anykey/
+License: MIT
+Verified: December 20, 2026
+
+## Overview
+
+`anykey` is a Windows toolkit that lets developers use OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible base URL with Claude Code and OpenCode v2. It includes two custom-built tools (not external third-party packages):
+
+1. `ccuse` (`ccuse/ccuse.py` + `ccuse/ccuse.cmd`) — zero-dependency Python stdlib provider switcher.
+2. `gemini_proxy.py` (`proxy/gemini_proxy.py` + `proxy/start-gemini-proxy.ps1`) — local Anthropic `/v1/messages` to Google Gemini `generateContent` translator on `http://127.0.0.1:8318`.
+
+## Quick Start
+
+```powershell
+git clone https://github.com/shreyashmane-dev/anykey.git
+cd anykey
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+ccuse key openrouter
+ccuse openrouter
+claude
+```
+
+## ccuse Commands
+
+- `ccuse` — Interactive numbered menu showing the active provider
+- `ccuse list` — List all saved providers, base URLs, active model, and key status
+- `ccuse <provider> [model]` — Switch provider (and optional model override)
+- `ccuse key <provider>` — Masked API key entry (prints saved character count to catch typos)
+- `ccuse add <name>` — Guided wizard to add any Anthropic-compatible base URL
+- `ccuse edit` — Open `%USERPROFILE%\.claude\providers.json` in Notepad
+- `ccuse help` — Print command reference
+
+## Claude Code settings.json Variables
+
+- `ANTHROPIC_BASE_URL` — Root Anthropic-compatible URL (do not append `/v1/messages`)
+- `ANTHROPIC_AUTH_TOKEN` — Sent as `Authorization: Bearer <token>` (OpenRouter, NaraRouter, most gateways)
+- `ANTHROPIC_API_KEY` — Leave as `""` when using `ANTHROPIC_AUTH_TOKEN`
+- `ANTHROPIC_MODEL` — Default main model override
+- `ANTHROPIC_DEFAULT_SONNET_MODEL` — Sonnet slot
+- `ANTHROPIC_DEFAULT_OPUS_MODEL` — Opus slot
+- `ANTHROPIC_DEFAULT_HAIKU_MODEL` — Haiku slot
+- `ANTHROPIC_SMALL_FAST_MODEL` — Critical: prevents background calls from falling back to paid `claude-haiku-*` (which causes HTTP 402 on free OpenRouter accounts)
+- `CLAUDE_CODE_SUBAGENT_MODEL` — Subagent slot
+
+## Verified Free Models (December 20, 2026)
+
+### OpenRouter `:free` (14 models, $0 prompt / $0 completion)
+- `nvidia/nemotron-3.5-super-vl:free` (1,000,000 ctx — tested working)
+- `nvidia/nemotron-3.5-lightning:free` (1,000,000 ctx — tested working, fast slot)
+- `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256,000 ctx — tested working)
+- `nvidia/nemotron-3-ultra-550b-a55b:free` (1,000,000 ctx — upstream 400 DEGRADED during test)
+- `z-ai/glm-5.3:free` (1,048,576 ctx)
+- `~z-ai/glm-latest:free` (1,048,576 ctx)
+- `prime-intellect/intellect-4:free` (1,048,576 ctx)
+- `scaledown/toolcall:free` (1,000,000 ctx)
+- `scaledown/toolcall-fast:free` (1,000,000 ctx)
+- `google/gemma-4-31b-it:free` (262,144 ctx)
+- `google/gemma-4-26b-a4b-it:free` (262,144 ctx)
+- `recursive/flint-v1.1:free` (262,144 ctx)
+- `~recursive/flint-latest:free` (262,144 ctx)
+- `liquid/lfm-3-1.7b:free` (262,144 ctx)
+
+Rate limits (shared across all `:free` models): 20 RPM / 50 RPD (< $10 lifetime credits), or 20 RPM / 1,000 RPD ($10+ lifetime credits). Resets 00:00 UTC.
+
+### Google Gemini (via local proxy)
+- `gemini-3.1-flash-lite` (tested working, recommended default)
+- `gemini-3.5-flash-lite` (tested working)
+- `gemini-3-flash-preview` (tested working, 20 RPD Free Tier cap)
+- `gemini-3.1-pro-preview` (429 quota-limited on Free Tier)
+
+### OpenCode v2 Built-in Free Models
+- `opencode/deepseek-v4.1-flash-free` (tested working, no API key needed)
+- `opencode/big-pickle`, `opencode/flint-v1.1-free`, `opencode/hy4-flash-free`, `opencode/iceman-free`, `opencode/mimo-v2.6-flash-free`, `opencode/muse-ember-1.1-free`, `opencode/nemotron-3.5-lightning-free`, `opencode/nemotron-3.5-super-vl-free`, `opencode/subq-savant-1.4-free`
+
+### NaraRouter
+- `glm-5.3-flash-free` (credit/rate-window gated)
+- `mistral-medium-free` (credit/rate-window gated)
+
+## Common Errors & Fixes
+
+- **401 Missing Authentication header**: Stray character typed before pasting key into hidden prompt or non-empty `ANTHROPIC_API_KEY` conflicting with Bearer token. Run `ccuse key <provider>` and check the reported character length (OpenRouter keys start with `sk-or-v1-`, typically 73 chars).
+- **402 Insufficient credits on free OpenRouter model**: Background call fell back to paid `claude-haiku-*` because `ANTHROPIC_SMALL_FAST_MODEL` wasn't set, or continuing in a stale tab opened before switching. Update via `ccuse` and start a fresh `claude` session.
+- **403 Model not available on tier**: Model listed in `/v1/models` requires a higher tier. Switch to a free-tier model with `ccuse <provider> <model>`.
+- **400 DEGRADED function cannot be invoked**: Upstream outage on that model host (observed on NVIDIA `nemotron-3-ultra-550b-a55b:free`). Switch to another working model.
+- **429 Quota exceeded**: Daily request limit reached. Switch providers via `ccuse` or use OpenCode's built-in free model.
+- **ECONNREFUSED 127.0.0.1:8318**: Local Gemini proxy is stopped while `gemini` profile is active. Run `ccuse gemini`.
+- **Windows pythonw.exe version mismatch**: `python.exe` points to 3.14 (with `fastapi`/`uvicorn`/`httpx`) while `pythonw.exe` on PATH points to 3.15 (without them). `start-gemini-proxy.ps1` resolves `pythonw.exe` from the exact same directory as `sys.executable`.
+
+## Security Notes
+
+- Never commit `settings.json`, `providers.json`, `opencode.json`, `.env*`, or `*.log`.
+- Verify ACLs with `icacls "%USERPROFILE%\.claude\settings.json"`.
+- Free-tier trial endpoints (including free NVIDIA endpoints on OpenRouter) may log prompts and outputs; do not send secrets or confidential code.

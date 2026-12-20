@@ -12,6 +12,10 @@
 
 # `ccuse` — Instant Multi-Provider Switcher
 
+<p align="center">
+  <img src="../assets/ccuse-workflow-art.jpg" alt="ccuse multi-provider switcher dial illustration" width="100%" />
+</p>
+
 > **Origin:** `ccuse` was **built directly for this toolkit** in pure Python standard library (`ccuse/ccuse.py`) plus a tiny Windows batch launcher (`ccuse/ccuse.cmd`). It has **zero external dependencies** and runs identically in **CMD, PowerShell, VS Code Terminal, and Windows Terminal**.
 
 <p align="center">

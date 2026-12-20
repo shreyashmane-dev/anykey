@@ -1,0 +1,29 @@
+# anykey
+
+> Open-source Windows toolkit for using any API key (OpenRouter, NaraRouter, Google Gemini, or custom Anthropic-compatible gateways) with Claude Code, the custom-built `ccuse` provider switcher, and OpenCode v2.
+
+- Repository: https://github.com/shreyashmane-dev/anykey
+- Documentation site: https://shreyashmane-dev.github.io/anykey/
+- License: MIT
+- Platform: Windows 10/11 (CMD, PowerShell, VS Code Terminal, Windows Terminal)
+- Full single-file context: https://shreyashmane-dev.github.io/anykey/llms-full.txt
+
+## Key Components
+
+- **`ccuse` (custom-built, zero dependencies):** Python stdlib CLI (`ccuse/ccuse.py` + `ccuse/ccuse.cmd`) that manages provider profiles in `%USERPROFILE%\.claude\providers.json`, updates `%USERPROFILE%\.claude\settings.json` atomically (including `ANTHROPIC_SMALL_FAST_MODEL` and top-level `model`), handles hidden key entry with character-count validation, and auto-starts/stops the local Gemini proxy.
+- **`gemini_proxy.py` (custom-built):** Local FastAPI/httpx bridge on `http://127.0.0.1:8318` translating Anthropic `POST /v1/messages` (streaming SSE and non-streaming) to Google Gemini `generateContent`, with header-based auth (no global Windows env vars), a 4,096-entry LRU cache for `thoughtSignature`, JSON Schema sanitization, and `pythonw.exe`-safe logging.
+- **OpenCode v2 guide:** Setup for `@opencode/cli` v2.6.6 using the current `providers`/`package`/`settings` schema and built-in free fallback models.
+
+## Documentation Pages
+
+- [Claude Code Guide](https://github.com/shreyashmane-dev/anykey/blob/main/README.md): Quick start, `settings.json` variable reference, daily commands, and troubleshooting.
+- [ccuse Switcher](https://github.com/shreyashmane-dev/anykey/blob/main/docs/ccuse.md): Commands (`ccuse`, `list`, `key`, `add`, `edit`), schema, and custom gateway setup.
+- [Free Models Catalog](https://github.com/shreyashmane-dev/anykey/blob/main/docs/models.md): 30 live-verified free models across OpenRouter (14), OpenCode v2 (10), Google Gemini (4), and NaraRouter (2).
+- [Gemini Proxy](https://github.com/shreyashmane-dev/anykey/blob/main/docs/gemini-proxy.md): Protocol translation pipeline, SSE lifecycle, and Windows `pythonw.exe` version-mismatch fix.
+- [Providers & Research](https://github.com/shreyashmane-dev/anykey/blob/main/docs/providers-and-research.md): Compatibility matrix, rate-limit economics, privacy rules, official specs, and papers.
+- [OpenCode v2](https://github.com/shreyashmane-dev/anykey/blob/main/docs/opencode.md): Install, v2 vs v1 schema diff, and example config.
+
+## Interactive Tools
+
+- [Config Builder](https://shreyashmane-dev.github.io/anykey/#builder): Client-side generator for `settings.json`, `providers.json`, and `opencode.json`.
+- [Live Free Models Filter & Budget Calculator](https://shreyashmane-dev.github.io/anykey/#research): Filter 30 models by provider, status, or 1M+ context and estimate daily agentic request counts.

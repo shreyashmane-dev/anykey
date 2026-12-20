@@ -1,0 +1,16 @@
+{
+  "name": "anykey — Multi-Provider AI CLI Toolkit",
+  "short_name": "anykey",
+  "description": "Use OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible API key with Claude Code, ccuse, and OpenCode v2 on Windows.",
+  "start_url": "/anykey/",
+  "display": "standalone",
+  "background_color": "#F6F9FC",
+  "theme_color": "#533AFD",
+  "icons": [
+    {
+      "src": "assets/hero-banner.jpg",
+      "sizes": "1200x675",
+      "type": "image/jpeg"
+    }
+  ]
+}
