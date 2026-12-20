@@ -106,6 +106,9 @@ def _apply_provider(name: str, cfg: dict, model_override: str | None = None) -> 
         env["ANTHROPIC_DEFAULT_OPUS_MODEL"] = opus_model
     if fast_model:
         env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = fast_model
+        env["ANTHROPIC_SMALL_FAST_MODEL"] = fast_model
+    if main_model:
+        settings["model"] = main_model
 
     _save_json(SETTINGS_PATH, settings)
     _manage_proxy(bool(cfg.get("proxy", False)))
