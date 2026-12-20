@@ -4,98 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>anykey — Use any API key with Claude Code, Gemini, and OpenCode</title>
-  <meta name="description" content="Windows guide and tooling for using OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible gateway with Claude Code, ccuse, and OpenCode v2." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D4ED8'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <meta name="description" content="Vibrant Windows multi-provider toolkit for Claude Code, the custom-built ccuse switcher, local Anthropic-to-Gemini proxy, and OpenCode v2." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23533AFD'/%3E%3Cstop offset='1' stop-color='%23EA2261'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       Design tokens (single hex notation, WCAG AA/AAA verified pairs)
-       Primitives -> Semantic role tokens
-       ===================================================================== */
+    /* =========================================================================
+       Stripe-inspired multi-hue gradient mesh + Raycast category color coding
+       All foreground/background pairs WCAG AA/AAA verified
+       ========================================================================= */
     :root {
-      /* Primitive neutral slate ramp */
-      --slate-0: #FFFFFF;
-      --slate-50: #F6F7F9;
-      --slate-100: #EFF1F5;
-      --slate-150: #E9EDF3;
-      --slate-200: #DDE2EA;
-      --slate-300: #CBD5E1;
-      --slate-600: #475569;
-      --slate-650: #4B5563;
-      --slate-800: #1E293B;
-      --slate-900: #0F172A;
+      --canvas: #F6F9FC;
+      --surface: #FFFFFF;
+      --hairline: #E3E8EE;
+      --hairline-strong: #CBD5E1;
 
-      /* Primitive cobalt accent ramp */
-      --cobalt-50: #EFF6FF;
-      --cobalt-200: #BFDBFE;
-      --cobalt-700: #1D4ED8;
-      --cobalt-800: #1E40AF;
+      --ink: #0D253D;
+      --ink-2: #334E68;
+      --ink-mute: #486581;
 
-      /* Semantic status ramps (used only inside status badges) */
-      --green-50: #ECFDF5;
-      --green-200: #A7F3D0;
-      --green-800: #065F46;
-      --amber-50: #FFFBEB;
-      --amber-200: #FDE68A;
-      --amber-800: #92400E;
-      --red-50: #FEF2F2;
-      --red-200: #FECACA;
-      --red-800: #991B1B;
+      /* Signature multi-hue accents */
+      --indigo: #533AFD;
+      --indigo-deep: #4434D4;
+      --indigo-soft: #EEF0FF;
+      --indigo-border: #C7D2FE;
 
-      /* Semantic surface & ink tokens */
-      --color-bg-canvas: var(--slate-50);
-      --color-bg-sidebar: var(--slate-100);
-      --color-bg-surface: var(--slate-0);
-      --color-bg-code: var(--slate-900);
-      --color-bg-code-bar: var(--slate-800);
-      --color-bg-inline-code: var(--slate-150);
+      --ruby: #EA2261;
+      --ruby-deep: #BE185D;
+      --ruby-soft: #FDF2F8;
+      --ruby-border: #FBCFE8;
 
-      --color-border-subtle: var(--slate-200);
-      --color-border-strong: var(--slate-300);
+      --sky: #0284C7;
+      --sky-deep: #0369A1;
+      --sky-soft: #F0F9FF;
+      --sky-border: #BAE6FD;
 
-      --color-text-primary: var(--slate-900);
-      --color-text-secondary: var(--slate-600);
-      --color-text-muted: var(--slate-650);
-      --color-text-on-code: #E2E8F0;
-      --color-text-on-code-bar: var(--slate-300);
+      --emerald: #059669;
+      --emerald-deep: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
 
-      --color-accent-solid: var(--cobalt-700);
-      --color-accent-hover: var(--cobalt-800);
-      --color-accent-soft: var(--cobalt-50);
-      --color-accent-border: var(--cobalt-200);
-      --color-accent-text: var(--cobalt-700);
-      --color-accent-text-soft: var(--cobalt-800);
-      --color-text-on-accent: var(--slate-0);
+      --amber: #D97706;
+      --amber-deep: #92400E;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
 
-      /* Motion tokens */
+      --red-deep: #991B1B;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+
+      --code-bg: #0D253D;
+      --code-bar: #162F4A;
+      --code-ink: #E6EEF8;
+      --code-muted: #CBD5E1;
+
+      --shadow-card: 0 6px 24px rgba(13, 37, 61, 0.06), 0 1px 3px rgba(13, 37, 61, 0.04);
+      --shadow-pop: 0 18px 46px rgba(28, 30, 84, 0.18), 0 4px 12px rgba(13, 37, 61, 0.08);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-      /* Layout metrics */
-      --topbar-h: 58px;
-      --sidebar-w: 248px;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --topbar-h: 62px;
+      --sidebar-w: 256px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--color-bg-canvas);
-      color: var(--color-text-primary);
-      line-height: 1.6;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Keyboard focus visibility */
     :focus-visible {
-      outline: 2px solid var(--color-accent-solid);
+      outline: 2px solid var(--indigo);
       outline-offset: 2px;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     /* ---------- Topbar ---------- */
@@ -104,12 +90,13 @@
       top: 0;
       z-index: 60;
       height: var(--topbar-h);
-      background: var(--color-bg-surface);
-      border-bottom: 1px solid var(--color-border-subtle);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      padding: 0 26px;
       gap: 16px;
     }
     .brand {
@@ -117,77 +104,228 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--color-text-primary);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
       white-space: nowrap;
     }
     .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--color-accent-solid);
+      width: 29px;
+      height: 29px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #533AFD 0%, #EA2261 65%, #FF8C42 100%);
       display: grid;
       place-items: center;
+      box-shadow: 0 4px 12px rgba(83, 58, 253, 0.35);
     }
-    .gh-link {
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--indigo-deep);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-pill {
       text-decoration: none;
-      color: var(--color-text-primary);
-      background: var(--color-bg-surface);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: 8px;
-      padding: 6px 12px;
+      color: var(--ink-2);
       font-size: 0.84rem;
       font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, transform 140ms var(--ease-out);
+    }
+    .top-pill:active { transform: scale(0.97); }
+    .gh-btn {
+      text-decoration: none;
+      color: #FFFFFF;
+      background: var(--ink);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.83rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       white-space: nowrap;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms var(--ease-out);
+      transition: background-color 140ms ease, transform 140ms var(--ease-out);
     }
-    .gh-link:active { transform: scale(0.97); }
+    .gh-btn:active { transform: scale(0.97); }
     @media (hover: hover) and (pointer: fine) {
-      .gh-link:hover {
-        background: var(--color-bg-canvas);
-        border-color: var(--color-border-strong);
-      }
+      .top-pill:hover { background: var(--indigo-soft); color: var(--indigo-deep); }
+      .gh-btn:hover { background: var(--indigo-deep); }
     }
 
-    /* ---------- Mobile Navigation Strip ---------- */
+    /* ---------- Mobile Strip ---------- */
     .mobile-nav {
       display: none;
       position: sticky;
       top: var(--topbar-h);
       z-index: 50;
-      background: var(--color-bg-surface);
-      border-bottom: 1px solid var(--color-border-subtle);
-      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 9px 14px;
       overflow-x: auto;
-      gap: 6px;
+      gap: 7px;
       scrollbar-width: none;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav a {
       flex: 0 0 auto;
       text-decoration: none;
-      color: var(--color-text-secondary);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 6px 12px;
+      color: var(--ink-2);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid var(--color-border-subtle);
-      background: var(--color-bg-canvas);
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      transition: background-color 140ms ease, color 140ms ease;
     }
     .mobile-nav a.active {
-      color: var(--color-accent-text-soft);
-      background: var(--color-accent-soft);
-      border-color: var(--color-accent-border);
-      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--indigo);
+      border-color: var(--indigo);
     }
 
-    /* ---------- Shell ---------- */
+    /* ---------- Atmospheric Gradient Mesh Hero ---------- */
+    .mesh-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 36px 34px;
+      margin-bottom: 28px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(640px 320px at 8% 15%, rgba(249, 107, 238, 0.65), transparent 60%),
+        radial-gradient(560px 300px at 85% 18%, rgba(56, 189, 248, 0.72), transparent 60%),
+        radial-gradient(520px 280px at 55% 98%, rgba(255, 140, 66, 0.62), transparent 60%),
+        linear-gradient(135deg, #1C1E54 0%, #533AFD 48%, #EA2261 100%);
+      box-shadow: var(--shadow-pop);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .mesh-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: #FFFFFF;
+    }
+    .mesh-hero p.lead {
+      margin: 0;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 44ch;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+    .hero-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 16px 40px rgba(13, 37, 61, 0.42);
+      background: #0D1117;
+    }
+    .hero-frame img { width: 100%; display: block; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-white {
+      text-decoration: none;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.89rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(13, 37, 61, 0.18);
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+    .btn-glass {
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      font-weight: 700;
+      font-size: 0.89rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+    .btn-white:active, .btn-glass:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-white:hover { background: #F0F4FF; }
+      .btn-glass:hover { background: rgba(255, 255, 255, 0.26); }
+    }
+
+    /* ---------- Colored Page Header Banners (Pages 2–5) ---------- */
+    .page-banner {
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 26px;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-pop);
+    }
+    .page-banner.ruby {
+      background: radial-gradient(460px 200px at 90% 10%, rgba(255, 140, 66, 0.55), transparent 60%),
+                  linear-gradient(135deg, #831843 0%, #EA2261 60%, #F472B6 100%);
+    }
+    .page-banner.sky {
+      background: radial-gradient(460px 200px at 90% 10%, rgba(167, 243, 208, 0.45), transparent 60%),
+                  linear-gradient(135deg, #0C4A6E 0%, #0284C7 62%, #38BDF8 100%);
+    }
+    .page-banner.emerald {
+      background: radial-gradient(460px 200px at 90% 10%, rgba(125, 211, 252, 0.42), transparent 60%),
+                  linear-gradient(135deg, #064E3B 0%, #059669 62%, #34D399 100%);
+    }
+    .page-banner.amber {
+      background: radial-gradient(460px 200px at 90% 10%, rgba(244, 114, 182, 0.42), transparent 60%),
+                  linear-gradient(135deg, #78350F 0%, #D97706 60%, #FBBF24 100%);
+    }
+    .page-banner h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .page-banner p.lead {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 0.98rem;
+      max-width: 64ch;
+    }
+    .page-banner code {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* ---------- App Shell ---------- */
     .shell {
       max-width: 1320px;
       margin: 0 auto;
@@ -196,419 +334,334 @@
       min-height: calc(100vh - var(--topbar-h));
     }
 
-    /* ---------- Sidebar ---------- */
+    /* ---------- Color-Coded Left Sidebar ---------- */
     aside.sidebar {
       position: sticky;
       top: var(--topbar-h);
       height: calc(100vh - var(--topbar-h));
       overflow-y: auto;
-      background: var(--color-bg-sidebar);
-      border-right: 1px solid var(--color-border-subtle);
       padding: 24px 14px 28px;
+      background: var(--canvas);
+      border-right: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
-    .side-heading {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--color-text-muted);
+    .side-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-mute);
       padding: 0 10px 6px;
     }
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
     .side-nav a {
       text-decoration: none;
-      color: var(--color-text-secondary);
+      color: var(--ink-2);
       font-size: 0.9rem;
-      font-weight: 500;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border-left: 2px solid transparent;
-      transition: background-color 140ms ease, color 140ms ease;
-    }
-    .side-nav a.active {
-      color: var(--color-accent-text-soft);
-      background: var(--color-accent-soft);
-      border-left-color: var(--color-accent-solid);
       font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 140ms ease, color 140ms ease, transform 120ms var(--ease-out);
     }
+    .side-nav a:active { transform: scale(0.98); }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .dot.indigo { background: var(--indigo); }
+    .dot.ruby { background: var(--ruby); }
+    .dot.sky { background: var(--sky); }
+    .dot.emerald { background: var(--emerald); }
+    .dot.amber { background: var(--amber); }
+
+    .side-nav a[data-nav="claude"].active { background: var(--indigo-soft); color: var(--indigo-deep); }
+    .side-nav a[data-nav="ccuse"].active { background: var(--ruby-soft); color: var(--ruby-deep); }
+    .side-nav a[data-nav="proxy"].active { background: var(--sky-soft); color: var(--sky-deep); }
+    .side-nav a[data-nav="research"].active { background: var(--emerald-soft); color: var(--emerald-deep); }
+    .side-nav a[data-nav="opencode"].active { background: var(--amber-soft); color: var(--amber-deep); }
+
     @media (hover: hover) and (pointer: fine) {
-      .side-nav a:not(.active):hover {
-        color: var(--color-text-primary);
-        background: var(--color-bg-surface);
-      }
+      .side-nav a:not(.active):hover { background: #FFFFFF; color: var(--ink); }
     }
+
     .side-foot {
       margin-top: auto;
-      padding: 14px 10px 0;
-      border-top: 1px solid var(--color-border-subtle);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px 13px;
       font-size: 0.78rem;
-      color: var(--color-text-muted);
+      color: var(--ink-mute);
       line-height: 1.5;
     }
-    .side-foot a {
-      color: var(--color-accent-text);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .side-foot a:hover { text-decoration: underline; }
+    .side-foot strong { color: var(--ink); }
 
-    /* ---------- Main Reading Column ---------- */
+    /* ---------- Main Content ---------- */
     main.content {
-      background: var(--color-bg-surface);
-      padding: 40px clamp(20px, 5vw, 64px) 84px;
-      border-right: 1px solid var(--color-border-subtle);
-    }
-    .article {
-      max-width: 760px;
+      padding: 30px clamp(20px, 4vw, 52px) 80px;
+      max-width: 980px;
+      width: 100%;
     }
     section.page { display: none; }
-    section.page.active {
-      display: block;
-      opacity: 1;
-      transition: opacity 150ms ease;
-    }
+    section.page.active { display: block; }
 
-    /* ---------- Split Hero (Page 1) ---------- */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 28px;
-      align-items: center;
-      padding-bottom: 32px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      color: var(--color-text-primary);
-    }
-    .hero p.lead {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--color-text-secondary);
-      max-width: 44ch;
-    }
-    .hero-frame {
-      background: var(--color-bg-code);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--slate-800);
-    }
-    .hero-frame img { width: 100%; display: block; }
-
-    /* ---------- Page Headers (Pages 2–5) ---------- */
-    .page-head {
-      padding-bottom: 24px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-    .page-head h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--color-text-primary);
-    }
-    .page-head p.lead {
-      margin: 0;
-      font-size: 1.02rem;
-      color: var(--color-text-secondary);
-      max-width: 64ch;
-    }
-
-    /* ---------- Actions (one filled primary per view) ---------- */
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .btn {
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid transparent;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms var(--ease-out);
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn.primary {
-      background: var(--color-accent-solid);
-      color: var(--color-text-on-accent);
-    }
-    .btn.secondary {
-      background: var(--color-bg-canvas);
-      color: var(--color-text-primary);
-      border-color: var(--color-border-subtle);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn.primary:hover { background: var(--color-accent-hover); }
-      .btn.secondary:hover { border-color: var(--color-border-strong); background: var(--color-bg-sidebar); }
-    }
-
-    /* ---------- Typography ---------- */
     h2 {
-      margin: 38px 0 12px;
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--color-text-primary);
+      margin: 34px 0 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
     h3 {
-      margin: 22px 0 8px;
+      margin: 20px 0 8px;
       font-size: 1rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
+      font-weight: 700;
+      color: var(--ink);
     }
-    p {
-      margin: 0 0 14px;
-      max-width: 72ch;
-      color: var(--color-text-primary);
-      font-size: 0.96rem;
-    }
-    p.secondary, .muted-note { color: var(--color-text-secondary); font-size: 0.88rem; }
-    .muted-note { font-style: italic; }
+    p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.96rem; max-width: 72ch; }
+    .muted-note { color: var(--ink-mute); font-style: italic; font-size: 0.85rem; }
 
-    /* ---------- Feature Grid (flat hairline dividers, not card soup) ---------- */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 28px;
-      margin: 20px 0 28px;
-      padding: 20px 0;
-      border-top: 1px solid var(--color-border-subtle);
-      border-bottom: 1px solid var(--color-border-subtle);
+    /* ---------- Vibrant Feature Cards ---------- */
+    .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 18px 0 24px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
     }
-    .feature-item h3 { margin: 0 0 4px; font-size: 0.96rem; }
-    .feature-item p { margin: 0; font-size: 0.9rem; color: var(--color-text-secondary); }
+    .icon-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+    .icon-tile.indigo { background: linear-gradient(135deg, #533AFD, #818CF8); }
+    .icon-tile.ruby { background: linear-gradient(135deg, #EA2261, #F472B6); }
+    .icon-tile.sky { background: linear-gradient(135deg, #0284C7, #38BDF8); }
+    .icon-tile.emerald { background: linear-gradient(135deg, #059669, #34D399); }
+    .icon-tile.amber { background: linear-gradient(135deg, #D97706, #FBBF24); }
+    .card-title { font-weight: 700; font-size: 0.98rem; color: var(--ink); margin-bottom: 5px; }
+    .card p { font-size: 0.89rem; color: var(--ink-mute); margin: 0; }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 18px 0 22px;
+    /* Stat strip */
+    .stat-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1px solid;
     }
-    .metric {
-      background: var(--color-bg-canvas);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-    .metric strong { display: block; font-size: 1.05rem; color: var(--color-text-primary); margin-bottom: 3px; }
-    .metric span { font-size: 0.84rem; color: var(--color-text-secondary); }
+    .stat-card.indigo { background: var(--indigo-soft); border-color: var(--indigo-border); }
+    .stat-card.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .stat-card.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .stat-card strong { display: block; font-size: 1.12rem; color: var(--ink); margin-bottom: 4px; }
+    .stat-card span { font-size: 0.85rem; color: var(--ink-2); }
 
     /* ---------- Callouts ---------- */
     .callout {
-      padding: 14px 16px;
-      margin: 20px 0;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-accent-border);
-      background: var(--color-accent-soft);
-      color: var(--color-text-primary);
-      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 18px 0;
+      border: 1px solid var(--indigo-border);
+      background: linear-gradient(135deg, #EEF0FF 0%, #FDF2F8 100%);
+      color: var(--ink);
+      font-size: 0.93rem;
     }
     .callout.warn {
-      border-color: var(--amber-200);
-      background: var(--amber-50);
+      border-color: var(--amber-border);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF2F2 100%);
     }
     .callout.ok {
-      border-color: var(--green-200);
-      background: var(--green-50);
+      border-color: var(--emerald-border);
+      background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
     }
-    .callout strong { color: var(--color-text-primary); }
 
-    /* ---------- Code ---------- */
+    /* ---------- Code Blocks ---------- */
     code {
-      font-family: "IBM Plex Mono", Consolas, monospace;
-      font-size: 0.86em;
-      color: var(--color-text-primary);
-      background: var(--color-bg-inline-code);
-      padding: 1.5px 5px;
-      border-radius: 4px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.84em;
+      color: var(--indigo-deep);
+      background: var(--indigo-soft);
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-weight: 500;
     }
     .code-box {
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       overflow: hidden;
       margin: 14px 0 20px;
-      background: var(--color-bg-code);
-      border: 1px solid var(--slate-800);
+      background: var(--code-bg);
+      box-shadow: var(--shadow-card);
     }
     .code-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 8px 14px;
-      background: var(--color-bg-code-bar);
+      background: var(--code-bar);
       gap: 10px;
     }
     .code-bar span {
-      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 0.74rem;
-      color: var(--color-text-on-code-bar);
+      color: var(--code-muted);
     }
     .copy-btn {
-      background: transparent;
-      color: var(--color-text-on-code-bar);
-      border: 1px solid #475569;
-      border-radius: var(--radius-sm);
-      padding: 3px 9px;
-      font-size: 0.74rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.73rem;
       font-family: inherit;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms var(--ease-out);
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms var(--ease-out);
     }
     .copy-btn:active { transform: scale(0.95); }
-    .copy-btn.copied { color: #86EFAC; border-color: #86EFAC; }
+    .copy-btn.copied { background: var(--emerald); border-color: var(--emerald); }
     @media (hover: hover) and (pointer: fine) {
-      .copy-btn:hover { background: #334155; color: #FFFFFF; }
+      .copy-btn:hover { background: var(--indigo); border-color: var(--indigo); }
     }
     pre {
       margin: 0;
       padding: 16px 18px;
       overflow-x: auto;
-      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 0.84rem;
-      line-height: 1.6;
-      color: var(--color-text-on-code);
+      line-height: 1.62;
+      color: var(--code-ink);
     }
-    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    pre code { background: none; padding: 0; color: inherit; font-weight: 400; font-size: inherit; }
 
     /* ---------- Tables ---------- */
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
       margin: 14px 0 24px;
-      background: var(--color-bg-surface);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
     }
     table { width: 100%; border-collapse: collapse; min-width: 480px; }
     th, td {
       text-align: left;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--color-border-subtle);
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--hairline);
       font-size: 0.89rem;
       vertical-align: top;
-      color: var(--color-text-primary);
+      color: var(--ink);
     }
     tr:last-child td { border-bottom: none; }
     th {
-      background: var(--color-bg-canvas);
-      color: var(--color-text-secondary);
-      font-weight: 600;
-      font-size: 0.8rem;
+      background: #F1F5FA;
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 0.78rem;
     }
 
     /* ---------- Status Badges ---------- */
     .badge {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       white-space: nowrap;
     }
-    .badge.ok { background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-200); }
-    .badge.warn { background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-200); }
-    .badge.err { background: var(--red-50); color: var(--red-800); border: 1px solid var(--red-200); }
-    .badge.info { background: var(--cobalt-50); color: var(--cobalt-800); border: 1px solid var(--cobalt-200); }
+    .badge.ok { background: var(--emerald-soft); color: var(--emerald-deep); border: 1px solid var(--emerald-border); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber-deep); border: 1px solid var(--amber-border); }
+    .badge.err { background: var(--red-soft); color: var(--red-deep); border: 1px solid var(--red-border); }
+    .badge.info { background: var(--sky-soft); color: var(--sky-deep); border: 1px solid var(--sky-border); }
 
     /* ---------- Accordions ---------- */
     details {
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
       margin: 10px 0;
-      background: var(--color-bg-surface);
+      box-shadow: 0 2px 8px rgba(13, 37, 61, 0.03);
     }
     summary {
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.93rem;
-      padding: 13px 16px;
+      padding: 14px 16px;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--color-text-primary);
+      color: var(--ink);
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--color-accent-text); font-size: 1.15rem; font-weight: 600; margin-left: 12px; }
-    details[open] summary::after { content: "−"; }
-    details[open] summary { border-bottom: 1px solid var(--color-border-subtle); }
-    .details-body {
-      padding: 14px 16px;
-      font-size: 0.91rem;
-      color: var(--color-text-secondary);
-      line-height: 1.6;
-    }
+    summary::after { content: "+"; color: var(--indigo); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; color: var(--ruby); }
+    details[open] summary { border-bottom: 1px solid var(--hairline); }
+    .details-body { padding: 14px 16px; font-size: 0.91rem; color: var(--ink-2); }
 
-    /* ---------- Diagrams & Lists ---------- */
+    /* ---------- Diagrams & Links ---------- */
     img.diagram {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: var(--radius-md);
-      margin: 20px 0 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      margin: 18px 0 24px;
     }
-    ul.clean { margin: 10px 0 20px; padding-left: 20px; color: var(--color-text-primary); font-size: 0.94rem; }
+    ul.clean { margin: 10px 0 20px; padding-left: 20px; color: var(--ink-2); font-size: 0.94rem; }
     ul.clean li { margin: 8px 0; }
-    a.link { color: var(--color-accent-text); text-decoration: none; font-weight: 500; }
-    a.link:hover { text-decoration: underline; }
+    a.link { color: var(--indigo-deep); text-decoration: none; font-weight: 600; }
+    a.link:hover { text-decoration: underline; color: var(--ruby-deep); }
 
     /* ---------- Pager ---------- */
     .pager {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--color-border-subtle);
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .pager a {
       text-decoration: none;
-      color: var(--color-text-primary);
-      background: var(--color-bg-canvas);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 18px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      min-width: 190px;
-      transition: border-color 140ms ease, background-color 140ms ease, transform 140ms var(--ease-out);
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      min-width: 195px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 140ms ease, transform 140ms var(--ease-out);
     }
     .pager a:active { transform: scale(0.98); }
-    .pager a span { display: block; font-size: 0.76rem; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 2px; }
+    .pager a span { display: block; font-size: 0.75rem; font-weight: 600; color: var(--ink-mute); margin-bottom: 2px; }
     .pager a.next { text-align: right; margin-left: auto; }
     @media (hover: hover) and (pointer: fine) {
-      .pager a:hover { border-color: var(--color-accent-solid); background: var(--color-accent-soft); }
+      .pager a:hover { border-color: var(--indigo); transform: translateY(-1px); }
     }
 
-    /* ---------- Responsive & Reduced Motion ---------- */
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; }
-      .metrics { grid-template-columns: 1fr; }
+      .mesh-hero { grid-template-columns: 1fr; padding: 28px 24px; }
     }
     @media (max-width: 820px) {
       .shell { grid-template-columns: 1fr; }
       aside.sidebar { display: none; }
       .mobile-nav { display: flex; }
-      main.content { padding: 28px 18px 64px; border-right: none; }
-      .features { grid-template-columns: 1fr; }
-      .topbar { padding: 0 16px; }
+      .top-links { display: none; }
+      main.content { padding: 22px 16px 64px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -621,17 +674,24 @@
   <header class="topbar">
     <a href="#claude" class="brand" data-nav="claude">
       <span class="brand-mark">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3.5 4.5l4 3.5-4 3.5M8.5 11.5h4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 4.5l4 3.5-4 3.5M8.5 11.5h4" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </span>
       <span>anykey</span>
+      <span class="brand-badge">MIT</span>
     </a>
-    <a class="gh-link" href="https://github.com/shreyashmane-dev/anykey" target="_blank" rel="noopener">
+    <nav class="top-links" aria-label="Quick Links">
+      <a class="top-pill" href="#ccuse" data-nav="ccuse">ccuse</a>
+      <a class="top-pill" href="#proxy" data-nav="proxy">Gemini Proxy</a>
+      <a class="top-pill" href="#research" data-nav="research">Free Models</a>
+      <a class="top-pill" href="#opencode" data-nav="opencode">OpenCode</a>
+    </nav>
+    <a class="gh-btn" href="https://github.com/shreyashmane-dev/anykey" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
       </svg>
-      View on GitHub
+      GitHub
     </a>
   </header>
 
@@ -639,24 +699,24 @@
     <a href="#claude" data-nav="claude" class="active">Claude Code</a>
     <a href="#ccuse" data-nav="ccuse">ccuse</a>
     <a href="#proxy" data-nav="proxy">Gemini Proxy</a>
-    <a href="#research" data-nav="research">Providers &amp; Research</a>
-    <a href="#opencode" data-nav="opencode">OpenCode v2</a>
+    <a href="#research" data-nav="research">Providers</a>
+    <a href="#opencode" data-nav="opencode">OpenCode</a>
   </nav>
 
   <div class="shell">
     <aside class="sidebar">
       <div>
-        <div class="side-heading">Guide</div>
-        <nav class="side-nav" aria-label="Documentation">
-          <a href="#claude" data-nav="claude" class="active">Claude Code guide</a>
-          <a href="#ccuse" data-nav="ccuse">ccuse switcher</a>
-          <a href="#proxy" data-nav="proxy">Gemini proxy</a>
-          <a href="#research" data-nav="research">Providers and research</a>
-          <a href="#opencode" data-nav="opencode">OpenCode v2</a>
+        <div class="side-label">Documentation</div>
+        <nav class="side-nav" aria-label="Sidebar">
+          <a href="#claude" data-nav="claude" class="active"><span class="dot indigo"></span>Claude Code guide</a>
+          <a href="#ccuse" data-nav="ccuse"><span class="dot ruby"></span>ccuse switcher</a>
+          <a href="#proxy" data-nav="proxy"><span class="dot sky"></span>Gemini proxy</a>
+          <a href="#research" data-nav="research"><span class="dot emerald"></span>Providers &amp; research</a>
+          <a href="#opencode" data-nav="opencode"><span class="dot amber"></span>OpenCode v2</a>
         </nav>
       </div>
       <div>
-        <div class="side-heading">Templates</div>
+        <div class="side-label">Templates</div>
         <nav class="side-nav" aria-label="Templates">
           <a href="https://github.com/shreyashmane-dev/anykey/blob/main/examples/settings.example.json" target="_blank" rel="noopener">settings.example.json</a>
           <a href="https://github.com/shreyashmane-dev/anykey/blob/main/examples/providers.example.json" target="_blank" rel="noopener">providers.example.json</a>
@@ -665,84 +725,86 @@
         </nav>
       </div>
       <div class="side-foot">
-        Keep real API keys local. Never commit <code>settings.json</code> or <code>providers.json</code>.<br />
-        <a href="https://github.com/shreyashmane-dev" target="_blank" rel="noopener">shreyashmane-dev</a>
+        <strong>Security tip:</strong> Never commit <code>settings.json</code> or <code>providers.json</code> with real API keys.
       </div>
     </aside>
 
     <main class="content">
-      <div class="article">
 
-        <!-- ============ PAGE 1: CLAUDE CODE ============ -->
-        <section id="claude" class="page active">
-          <div class="hero">
-            <div>
-              <h1>Use any API key with Claude Code</h1>
-              <p class="lead">Connect Claude Code on Windows to OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible base URL, and switch providers in one command.</p>
-              <div class="actions">
-                <a href="#ccuse" data-nav="ccuse" class="btn primary">Read ccuse guide</a>
-                <a href="#research" data-nav="research" class="btn secondary">Compare free models</a>
-              </div>
-            </div>
-            <div class="hero-frame">
-              <img src="assets/hero-banner.jpg" alt="Terminal routing to multiple AI model providers" />
+      <!-- ============ PAGE 1: CLAUDE CODE ============ -->
+      <section id="claude" class="page active">
+        <div class="mesh-hero">
+          <div>
+            <span class="hero-tag">Multi-provider toolkit for Windows</span>
+            <h1>Use any API key with Claude Code</h1>
+            <p class="lead">Connect Claude Code to OpenRouter, NaraRouter, Google Gemini, or any Anthropic-compatible base URL — and switch instantly with <strong>ccuse</strong>.</p>
+            <div class="hero-actions">
+              <a href="#ccuse" data-nav="ccuse" class="btn-white">Explore ccuse</a>
+              <a href="#research" data-nav="research" class="btn-glass">Compare free models</a>
             </div>
           </div>
-
-          <div class="callout">
-            <strong>Who built <code>ccuse</code>?</strong> Both <code>ccuse</code> and <code>gemini_proxy.py</code> are custom tools written inside this repository, not external third-party packages. <code>ccuse</code> relies solely on Python's standard library.
+          <div class="hero-frame">
+            <img src="assets/hero-banner.jpg" alt="Terminal routing to multiple AI model providers" />
           </div>
+        </div>
 
-          <h2>Why this toolkit exists</h2>
-          <p>Claude Code expects Anthropic's native Messages API (<code>POST /v1/messages</code>). Routing it through free-tier gateways or Google Gemini on Windows runs into four practical issues:</p>
-          <div class="features">
-            <div class="feature-item">
-              <h3>Manual JSON churn</h3>
-              <p>Editing base URL, tokens, and six model-tier variables in <code>settings.json</code> every time a free quota runs out.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Auth header conflicts</h3>
-              <p>Gateways require <code>Authorization: Bearer</code> via <code>ANTHROPIC_AUTH_TOKEN</code> with <code>ANTHROPIC_API_KEY</code> set to empty.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Gemini protocol mismatch</h3>
-              <p>Gemini uses <code>generateContent</code> and requires preserving <code>thoughtSignature</code> values across tool-calling turns.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Windows environment quirks</h3>
-              <p>Keeping keys out of global Windows env vars, avoiding <code>pythonw.exe</code> mismatches, and supporting CMD and PowerShell.</p>
-            </div>
+        <div class="callout">
+          <strong>Who built <code>ccuse</code>?</strong> Both <code>ccuse</code> and <code>gemini_proxy.py</code> are custom-built tools created right inside this repository — not external third-party packages. <code>ccuse</code> uses only Python's standard library.
+        </div>
+
+        <h2>Why this toolkit exists</h2>
+        <p>Claude Code speaks Anthropic's native Messages API (<code>POST /v1/messages</code>). Routing it through free-tier gateways or Google Gemini on Windows usually hits four friction points:</p>
+        <div class="cards-2">
+          <div class="card">
+            <div class="icon-tile indigo">{ }</div>
+            <div class="card-title">Manual JSON churn</div>
+            <p>Updating base URL, tokens, and six model-tier variables in <code>settings.json</code> every time a quota limit hits.</p>
           </div>
-
-          <img class="diagram" src="assets/architecture.svg" alt="Multi-provider routing diagram connecting Claude Code and ccuse to OpenRouter, NaraRouter, and the local Gemini proxy" />
-
-          <h2>Quick start</h2>
-          <h3>Step 1: Confirm Claude Code is available</h3>
-          <div class="code-box">
-            <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
-            <pre><code>claude --version</code></pre>
+          <div class="card">
+            <div class="icon-tile ruby">&#128273;</div>
+            <div class="card-title">Auth header traps</div>
+            <p>Third-party gateways require <code>Authorization: Bearer</code> with <code>ANTHROPIC_API_KEY=""</code> to avoid 401 errors.</p>
           </div>
-          <h3>Step 2: Clone and run the Windows installer</h3>
-          <div class="code-box">
-            <div class="code-bar"><span>PowerShell</span><button class="copy-btn">Copy</button></div>
-            <pre><code>git clone https://github.com/shreyashmane-dev/anykey.git
+          <div class="card">
+            <div class="icon-tile sky">&#8644;</div>
+            <div class="card-title">Gemini protocol mismatch</div>
+            <p>Gemini speaks <code>generateContent</code> and needs <code>thoughtSignature</code> caching across multi-turn tool calls.</p>
+          </div>
+          <div class="card">
+            <div class="icon-tile emerald">&#9881;</div>
+            <div class="card-title">Windows quirks</div>
+            <p>Keeping keys out of global Windows env vars, avoiding <code>pythonw.exe</code> mismatches, and supporting CMD + PowerShell.</p>
+          </div>
+        </div>
+
+        <img class="diagram" src="assets/architecture.svg" alt="Multi-provider routing architecture diagram" />
+
+        <h2>Quick start</h2>
+        <h3>Step 1: Verify Claude Code</h3>
+        <div class="code-box">
+          <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
+          <pre><code>claude --version</code></pre>
+        </div>
+        <h3>Step 2: Clone and install</h3>
+        <div class="code-box">
+          <div class="code-bar"><span>PowerShell</span><button class="copy-btn">Copy</button></div>
+          <pre><code>git clone https://github.com/shreyashmane-dev/anykey.git
 cd anykey
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1</code></pre>
-          </div>
-          <p class="secondary">The installer copies scripts to <code>%USERPROFILE%\.claude\</code> and puts <code>ccuse.cmd</code> in <code>%USERPROFILE%\.local\bin\</code>. Existing config files are never overwritten.</p>
-          <h3>Step 3: Save a key and launch</h3>
-          <div class="code-box">
-            <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
-            <pre><code>ccuse key openrouter
+        </div>
+        <h3>Step 3: Save a key and launch</h3>
+        <div class="code-box">
+          <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
+          <pre><code>ccuse key openrouter
 ccuse openrouter
 claude</code></pre>
-          </div>
+        </div>
 
-          <h2>How <code>settings.json</code> configures Claude Code</h2>
-          <p>Global configuration is stored at <code>%USERPROFILE%\.claude\settings.json</code>. For a single project, use <code>.claude\settings.local.json</code> inside that repository.</p>
-          <div class="code-box">
-            <div class="code-bar"><span>examples/settings.example.json</span><button class="copy-btn">Copy</button></div>
-            <pre><code>{
+        <h2>How <code>settings.json</code> works</h2>
+        <p>Global configuration lives at <code>%USERPROFILE%\.claude\settings.json</code> (or <code>.claude\settings.local.json</code> per repository).</p>
+        <div class="code-box">
+          <div class="code-bar"><span>examples/settings.example.json</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
   "autoUpdatesChannel": "latest",
   "theme": "auto",
   "env": {
@@ -757,128 +819,130 @@ claude</code></pre>
     "CLAUDE_CODE_SUBAGENT_MODEL": "nvidia/nemotron-3.5-super-vl:free"
   }
 }</code></pre>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Variable</th><th>Role</th></tr></thead>
-              <tbody>
-                <tr><td><code>ANTHROPIC_BASE_URL</code></td><td>Root Anthropic-compatible URL without <code>/v1/messages</code></td></tr>
-                <tr><td><code>ANTHROPIC_AUTH_TOKEN</code></td><td>Sent as <code>Authorization: Bearer &lt;token&gt;</code></td></tr>
-                <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Leave blank (<code>""</code>) when using Bearer auth</td></tr>
-                <tr><td><code>ANTHROPIC_MODEL</code></td><td>Default model override on every startup</td></tr>
-                <tr><td><code>ANTHROPIC_DEFAULT_SONNET_MODEL</code></td><td>Sonnet-tier model slot</td></tr>
-                <tr><td><code>ANTHROPIC_DEFAULT_OPUS_MODEL</code></td><td>Opus-tier model slot</td></tr>
-                <tr><td><code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code></td><td>Haiku-tier model slot</td></tr>
-                <tr><td><code>ANTHROPIC_SMALL_FAST_MODEL</code></td><td>Overrides background fast calls so they never hit paid <code>claude-haiku-*</code></td></tr>
-                <tr><td><code>CLAUDE_CODE_SUBAGENT_MODEL</code></td><td>Model used for spawned subagents</td></tr>
-              </tbody>
-            </table>
-          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variable</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>ANTHROPIC_BASE_URL</code></td><td>Root Anthropic-compatible URL without <code>/v1/messages</code></td></tr>
+              <tr><td><code>ANTHROPIC_AUTH_TOKEN</code></td><td>Sent as <code>Authorization: Bearer &lt;token&gt;</code></td></tr>
+              <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Leave blank (<code>""</code>) when using Bearer auth</td></tr>
+              <tr><td><code>ANTHROPIC_MODEL</code></td><td>Primary model override loaded on startup</td></tr>
+              <tr><td><code>ANTHROPIC_DEFAULT_SONNET_MODEL</code></td><td>Sonnet-tier model slot</td></tr>
+              <tr><td><code>ANTHROPIC_DEFAULT_OPUS_MODEL</code></td><td>Opus-tier model slot</td></tr>
+              <tr><td><code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code></td><td>Haiku-tier model slot</td></tr>
+              <tr><td><code>ANTHROPIC_SMALL_FAST_MODEL</code></td><td>Prevents background calls from falling back to paid <code>claude-haiku-*</code></td></tr>
+              <tr><td><code>CLAUDE_CODE_SUBAGENT_MODEL</code></td><td>Model used for spawned subagents</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Essential Claude Code commands</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Command</th><th>Context</th><th>What it does</th></tr></thead>
-              <tbody>
-                <tr><td><code>claude</code></td><td>Shell</td><td>Open an interactive session in the current folder</td></tr>
-                <tr><td><code>claude --continue</code></td><td>Shell</td><td>Resume your latest conversation after switching providers</td></tr>
-                <tr><td><code>claude --resume &lt;id&gt;</code></td><td>Shell</td><td>Resume a specific session by ID</td></tr>
-                <tr><td><code>claude -p "prompt"</code></td><td>Shell</td><td>Run a one-shot non-interactive prompt</td></tr>
-                <tr><td><code>/status</code></td><td>In session</td><td>Verify active base URL, auth mode, and model</td></tr>
-                <tr><td><code>/model &lt;id&gt;</code></td><td>In session</td><td>Switch model on the active provider</td></tr>
-                <tr><td><code>/logout</code></td><td>In session</td><td>Sign out of a Claude.ai account to avoid auth conflicts</td></tr>
-                <tr><td><code>!ccuse &lt;name&gt;</code></td><td>In session</td><td>Switch provider inline, then exit and run <code>claude --continue</code></td></tr>
-                <tr><td><code>Shift + Tab</code></td><td>In session</td><td>Cycle permission modes (auto, accept edits, normal)</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Essential Claude Code commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Context</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>claude</code></td><td>Shell</td><td>Open an interactive session in the current folder</td></tr>
+              <tr><td><code>claude --continue</code></td><td>Shell</td><td>Resume your latest conversation after switching providers</td></tr>
+              <tr><td><code>claude --resume &lt;id&gt;</code></td><td>Shell</td><td>Resume a specific session by ID</td></tr>
+              <tr><td><code>claude -p "prompt"</code></td><td>Shell</td><td>Run a one-shot non-interactive prompt</td></tr>
+              <tr><td><code>/status</code></td><td>In session</td><td>Verify active base URL, auth mode, and model</td></tr>
+              <tr><td><code>/model &lt;id&gt;</code></td><td>In session</td><td>Switch model on the active provider</td></tr>
+              <tr><td><code>/logout</code></td><td>In session</td><td>Sign out of a Claude.ai account to avoid conflicts</td></tr>
+              <tr><td><code>!ccuse &lt;name&gt;</code></td><td>In session</td><td>Switch provider inline, then exit and run <code>claude --continue</code></td></tr>
+              <tr><td><code>Shift + Tab</code></td><td>In session</td><td>Cycle permission modes (auto, accept edits, normal)</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Troubleshooting</h2>
-          <details>
-            <summary>401 Missing Authentication header</summary>
-            <div class="details-body">Check for a stray character typed before pasting into a hidden prompt (OpenRouter keys start with <code>sk-or-v1-</code> and are usually 73 characters) or a conflicting <code>ANTHROPIC_API_KEY</code>. Re-save with <code>ccuse key openrouter</code>, which prints the character count.</div>
-          </details>
-          <details>
-            <summary>402 Insufficient credits on a free OpenRouter model</summary>
-            <div class="details-body">Occurs when background requests fall back to paid <code>claude-haiku-*</code> without <code>ANTHROPIC_SMALL_FAST_MODEL</code>, or when continuing inside a tab opened before switching. The latest <code>ccuse.py</code> sets both <code>ANTHROPIC_SMALL_FAST_MODEL</code> and top-level <code>settings["model"]</code>. Close the old tab and run a fresh <code>claude</code>.</div>
-          </details>
-          <details>
-            <summary>429 Quota exceeded on free tiers</summary>
-            <div class="details-body">Daily request caps apply (Gemini <code>gemini-3-flash-preview</code>: 20/day; OpenRouter <code>:free</code>: 50/day without $10 credits). Switch providers with <code>ccuse</code>, or use OpenCode's built-in free model.</div>
-          </details>
-          <details>
-            <summary>ECONNREFUSED on 127.0.0.1:8318</summary>
-            <div class="details-body">Only happens while using the <code>gemini</code> profile when the local proxy is stopped. Run <code>ccuse gemini</code> to start it silently, or inspect <code>%USERPROFILE%\.claude\gemini_proxy.log</code>.</div>
-          </details>
-          <details>
-            <summary>"Model isn't recognized · context assumed to be 1m tokens"</summary>
-            <div class="details-body">Informational warning shown for custom gateway model IDs. Safe to ignore.</div>
-          </details>
-          <details>
-            <summary>Will Claude Code keep working after closing this chat or stopping the proxy?</summary>
-            <div class="details-body">Yes for direct providers (<code>openrouter</code>, <code>bynara</code>, or custom Anthropic-compatible URLs). Only the <code>gemini</code> profile needs <code>gemini_proxy.py</code> running on <code>127.0.0.1:8318</code>.</div>
-          </details>
+        <h2>Troubleshooting</h2>
+        <details>
+          <summary>401 Missing Authentication header</summary>
+          <div class="details-body">Usually a stray character typed before pasting into a hidden prompt (OpenRouter keys start with <code>sk-or-v1-</code>, usually 73 chars) or a conflicting <code>ANTHROPIC_API_KEY</code>. Re-save with <code>ccuse key openrouter</code>, which prints the character count.</div>
+        </details>
+        <details>
+          <summary>402 Insufficient credits on a free OpenRouter model</summary>
+          <div class="details-body">Triggered when background requests fall back to paid <code>claude-haiku-*</code> without <code>ANTHROPIC_SMALL_FAST_MODEL</code>, or when continuing inside an old tab opened before switching. The latest <code>ccuse.py</code> sets both <code>ANTHROPIC_SMALL_FAST_MODEL</code> and top-level <code>settings["model"]</code>. Close the old tab and run a fresh <code>claude</code>.</div>
+        </details>
+        <details>
+          <summary>429 Quota exceeded on free tiers</summary>
+          <div class="details-body">Daily request caps apply (Gemini <code>gemini-3-flash-preview</code>: 20/day; OpenRouter <code>:free</code>: 50/day without $10 credits). Switch providers with <code>ccuse</code>, or use OpenCode's built-in free model.</div>
+        </details>
+        <details>
+          <summary>ECONNREFUSED on 127.0.0.1:8318</summary>
+          <div class="details-body">Only happens while using the <code>gemini</code> profile when the local proxy is stopped. Run <code>ccuse gemini</code> to start it silently, or inspect <code>%USERPROFILE%\.claude\gemini_proxy.log</code>.</div>
+        </details>
+        <details>
+          <summary>"Model isn't recognized · context assumed to be 1m tokens"</summary>
+          <div class="details-body">Informational warning shown for custom gateway model IDs. Safe to ignore.</div>
+        </details>
+        <details>
+          <summary>Will Claude Code keep working after closing this chat or stopping the proxy?</summary>
+          <div class="details-body">Yes for direct providers (<code>openrouter</code>, <code>bynara</code>, or custom Anthropic-compatible URLs). Only <code>gemini</code> requires <code>gemini_proxy.py</code> running on <code>127.0.0.1:8318</code>.</div>
+        </details>
 
-          <div class="pager">
-            <a href="#ccuse" data-nav="ccuse" class="next"><span>Next page</span>ccuse switcher</a>
-          </div>
-        </section>
+        <div class="pager">
+          <a href="#ccuse" data-nav="ccuse" class="next"><span>Next page</span>ccuse switcher</a>
+        </div>
+      </section>
 
-        <!-- ============ PAGE 2: CCUSE ============ -->
-        <section id="ccuse" class="page">
-          <div class="page-head">
-            <h1><code>ccuse</code> provider switcher</h1>
-            <p class="lead">A zero-dependency Python CLI built specifically for this repository. Switch Claude Code between OpenRouter, NaraRouter, Gemini, and any custom Anthropic-compatible base URL in one command.</p>
-          </div>
+      <!-- ============ PAGE 2: CCUSE ============ -->
+      <section id="ccuse" class="page">
+        <div class="page-banner ruby">
+          <h1><code>ccuse</code> provider switcher</h1>
+          <p class="lead">Zero-dependency Python CLI built specifically for this repository. Switch Claude Code between OpenRouter, NaraRouter, Gemini, and any custom base URL in one command.</p>
+        </div>
 
-          <img class="diagram" src="assets/ccuse-terminal.svg" alt="Command prompt preview showing ccuse interactive provider selection" />
+        <img class="diagram" src="assets/ccuse-terminal.svg" alt="Command prompt preview showing ccuse switching providers" />
 
-          <div class="callout">
-            <strong>Zero external dependencies.</strong> <code>ccuse/ccuse.py</code> uses only Python's standard library, and <code>ccuse/ccuse.cmd</code> runs identically in CMD, PowerShell, VS Code Terminal, and Windows Terminal.
-          </div>
+        <div class="callout ok">
+          <strong>Runs everywhere on Windows:</strong> <code>ccuse/ccuse.py</code> uses only Python's standard library, and <code>ccuse/ccuse.cmd</code> works in CMD, PowerShell, VS Code Terminal, and Windows Terminal.
+        </div>
 
-          <h2>Commands</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Command</th><th>Description</th></tr></thead>
-              <tbody>
-                <tr><td><code>ccuse</code></td><td>Interactive numbered menu showing the active provider</td></tr>
-                <tr><td><code>ccuse list</code></td><td>List saved providers, URLs, models, and key status</td></tr>
-                <tr><td><code>ccuse &lt;provider&gt;</code></td><td>Update <code>settings.json</code> and start or stop the local Gemini proxy</td></tr>
-                <tr><td><code>ccuse &lt;provider&gt; &lt;model&gt;</code></td><td>Switch provider and override the model ID together</td></tr>
-                <tr><td><code>ccuse key &lt;provider&gt;</code></td><td>Update a key with hidden input and printed character count</td></tr>
-                <tr><td><code>ccuse add &lt;name&gt;</code></td><td>Guided prompt to add any Anthropic-compatible base URL</td></tr>
-                <tr><td><code>ccuse edit</code></td><td>Open <code>%USERPROFILE%\.claude\providers.json</code> in Notepad</td></tr>
-                <tr><td><code>ccuse help</code></td><td>Print command reference</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>ccuse</code></td><td>Interactive numbered menu showing the active provider</td></tr>
+              <tr><td><code>ccuse list</code></td><td>List saved providers, URLs, models, and key status</td></tr>
+              <tr><td><code>ccuse &lt;provider&gt;</code></td><td>Update <code>settings.json</code> and start or stop the local Gemini proxy</td></tr>
+              <tr><td><code>ccuse &lt;provider&gt; &lt;model&gt;</code></td><td>Switch provider and override the model ID together</td></tr>
+              <tr><td><code>ccuse key &lt;provider&gt;</code></td><td>Update a key with hidden input and printed character count</td></tr>
+              <tr><td><code>ccuse add &lt;name&gt;</code></td><td>Guided prompt to add any Anthropic-compatible base URL</td></tr>
+              <tr><td><code>ccuse edit</code></td><td>Open <code>%USERPROFILE%\.claude\providers.json</code> in Notepad</td></tr>
+              <tr><td><code>ccuse help</code></td><td>Print command reference</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Common workflows</h2>
-          <div class="features">
-            <div class="feature-item">
-              <h3>Switch and resume</h3>
-              <div class="code-box">
-                <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
-                <pre><code>ccuse openrouter
+        <h2>Common workflows</h2>
+        <div class="cards-2">
+          <div class="card">
+            <div class="icon-tile ruby">&#9889;</div>
+            <div class="card-title">Switch and resume</div>
+            <div class="code-box">
+              <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
+              <pre><code>ccuse openrouter
 claude --continue</code></pre>
-              </div>
-              <p>Exit and restart <code>claude</code> after switching so it reloads <code>settings.json</code>.</p>
             </div>
-            <div class="feature-item">
-              <h3>Add a custom base URL</h3>
-              <div class="code-box">
-                <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
-                <pre><code>ccuse add mygateway</code></pre>
-              </div>
-              <p>Prompts for base URL, hidden API key, default model, fast model, and auth mode.</p>
-            </div>
+            <p>Restart <code>claude</code> after switching so it reloads <code>settings.json</code>.</p>
           </div>
+          <div class="card">
+            <div class="icon-tile indigo">+</div>
+            <div class="card-title">Add a custom base URL</div>
+            <div class="code-box">
+              <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
+              <pre><code>ccuse add mygateway</code></pre>
+            </div>
+            <p>Prompts for base URL, hidden API key, default model, fast model, and auth mode.</p>
+          </div>
+        </div>
 
-          <h2>Profile schema (<code>providers.json</code>)</h2>
-          <div class="code-box">
-            <div class="code-bar"><span>examples/providers.example.json</span><button class="copy-btn">Copy</button></div>
-            <pre><code>{
+        <h2>Profile schema (<code>providers.json</code>)</h2>
+        <div class="code-box">
+          <div class="code-bar"><span>examples/providers.example.json</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
   "openrouter": {
     "baseUrl": "https://openrouter.ai/api",
     "apiKey": "sk-or-v1-YOUR_OPENROUTER_API_KEY",
@@ -889,181 +953,164 @@ claude --continue</code></pre>
     "proxy": false
   }
 }</code></pre>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Field</th><th>Required</th><th>Behavior</th></tr></thead>
-              <tbody>
-                <tr><td><code>baseUrl</code></td><td>Yes</td><td>Anthropic-compatible root URL without <code>/v1/messages</code></td></tr>
-                <tr><td><code>apiKey</code></td><td>Yes</td><td>Private token stored locally in <code>~/.claude/providers.json</code></td></tr>
-                <tr><td><code>authMode</code></td><td>No</td><td><code>bearer</code> (default) or <code>x-api-key</code></td></tr>
-                <tr><td><code>model</code></td><td>Yes</td><td>Sets <code>ANTHROPIC_MODEL</code>, Sonnet, subagent, and top-level <code>settings["model"]</code></td></tr>
-                <tr><td><code>opusModel</code></td><td>No</td><td>Sets <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code></td></tr>
-                <tr><td><code>fastModel</code></td><td>No</td><td>Sets <code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code> and <code>ANTHROPIC_SMALL_FAST_MODEL</code></td></tr>
-                <tr><td><code>proxy</code></td><td>No</td><td>Starts the Gemini proxy when <code>true</code>; stops port <code>8318</code> when <code>false</code></td></tr>
-              </tbody>
-            </table>
-          </div>
+        </div>
 
-          <div class="callout ok">
-            <strong>Preserves existing settings:</strong> keeps unrelated keys like <code>theme</code>, <code>permissions</code>, and <code>autoUpdatesChannel</code> intact, clears the unused auth variable, and never prints secrets.
-          </div>
+        <div class="pager">
+          <a href="#claude" data-nav="claude"><span>Previous</span>Claude Code guide</a>
+          <a href="#proxy" data-nav="proxy" class="next"><span>Next page</span>Gemini proxy</a>
+        </div>
+      </section>
 
-          <div class="pager">
-            <a href="#claude" data-nav="claude"><span>Previous</span>Claude Code guide</a>
-            <a href="#proxy" data-nav="proxy" class="next"><span>Next page</span>Gemini proxy</a>
-          </div>
-        </section>
+      <!-- ============ PAGE 3: GEMINI PROXY ============ -->
+      <section id="proxy" class="page">
+        <div class="page-banner sky">
+          <h1>Local Anthropic to Gemini proxy</h1>
+          <p class="lead">Bridges Claude Code's <code>/v1/messages</code> API to Google Gemini's <code>generateContent</code> endpoints locally on <code>127.0.0.1:8318</code>.</p>
+        </div>
 
-        <!-- ============ PAGE 3: GEMINI PROXY ============ -->
-        <section id="proxy" class="page">
-          <div class="page-head">
-            <h1>Local Anthropic to Gemini proxy</h1>
-            <p class="lead">Google's Gemini API exposes <code>generateContent</code> rather than Anthropic's <code>/v1/messages</code>. <code>proxy/gemini_proxy.py</code> bridges that mismatch locally on <code>127.0.0.1:8318</code>.</p>
+        <h2>Design choices</h2>
+        <div class="cards-2">
+          <div class="card">
+            <div class="icon-tile sky">&#128274;</div>
+            <div class="card-title">Header-based auth</div>
+            <p>Reads the Gemini key per request from <code>Authorization: Bearer</code> or <code>x-api-key</code>. Zero global Windows env vars needed.</p>
           </div>
-
-          <h2>Design choices</h2>
-          <div class="features">
-            <div class="feature-item">
-              <h3>Header-based authentication</h3>
-              <p>Reads the Gemini key per request from <code>Authorization: Bearer</code> or <code>x-api-key</code>. No global Windows env vars required, and key changes apply immediately.</p>
-            </div>
-            <div class="feature-item">
-              <h3><code>thoughtSignature</code> LRU cache</h3>
-              <p>Caches Gemini 3.x thought signatures keyed by Anthropic <code>tool_use.id</code> (4,096 entries) so multi-turn tool calls stay coherent.</p>
-            </div>
-            <div class="feature-item">
-              <h3>JSON Schema sanitizer</h3>
-              <p>Normalizes <code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, and nullable union types, and removes keywords rejected by Gemini.</p>
-            </div>
-            <div class="feature-item">
-              <h3>Full SSE lifecycle</h3>
-              <p>Emits Anthropic-compatible <code>message_start</code>, block start/delta/stop, <code>message_delta</code>, and <code>message_stop</code> events.</p>
-            </div>
+          <div class="card">
+            <div class="icon-tile indigo">&#129504;</div>
+            <div class="card-title"><code>thoughtSignature</code> LRU cache</div>
+            <p>Caches Gemini 3.x thought signatures by Anthropic <code>tool_use.id</code> (4,096 entries) so multi-turn tool calls stay coherent.</p>
           </div>
-
-          <h2>Endpoints</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Route</th><th>Purpose</th></tr></thead>
-              <tbody>
-                <tr><td><code>GET /health</code></td><td>Returns status, <code>auth_mode: "request-header"</code>, and default mapped models</td></tr>
-                <tr><td><code>GET /v1/models</code></td><td>Returns Anthropic-style model list</td></tr>
-                <tr><td><code>POST /v1/messages</code></td><td>Translates streaming and non-streaming Messages requests</td></tr>
-                <tr><td><code>POST /v1/messages/count_tokens</code></td><td>Token estimate so Claude Code preflight checks pass</td></tr>
-              </tbody>
-            </table>
+          <div class="card">
+            <div class="icon-tile emerald">&#9989;</div>
+            <div class="card-title">JSON Schema sanitizer</div>
+            <p>Normalizes <code>anyOf</code>, <code>oneOf</code>, <code>allOf</code>, and nullable union types, and strips unsupported keywords.</p>
           </div>
+          <div class="card">
+            <div class="icon-tile ruby">&#9654;</div>
+            <div class="card-title">Full SSE lifecycle</div>
+            <p>Emits Anthropic-compatible <code>message_start</code>, block start/delta/stop, <code>message_delta</code>, and <code>message_stop</code> events.</p>
+          </div>
+        </div>
 
-          <h2>Windows <code>pythonw.exe</code> version-mismatch fix</h2>
-          <p>When multiple Python versions are installed, <code>python.exe</code> may resolve to Python 3.14 (with packages installed) while <code>pythonw.exe</code> resolves to Python 3.15 (missing them), causing silent failures. The launcher resolves <code>pythonw.exe</code> from the exact same directory:</p>
-          <div class="code-box">
-            <div class="code-bar"><span>proxy/start-gemini-proxy.ps1</span><button class="copy-btn">Copy</button></div>
-            <pre><code>$pythonExe = (&amp; python -c "import sys; print(sys.executable)" 2&gt;$null).Trim()
+        <h2>Endpoints</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Route</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /health</code></td><td>Returns status, <code>auth_mode: "request-header"</code>, and default mapped models</td></tr>
+              <tr><td><code>GET /v1/models</code></td><td>Returns Anthropic-style model list</td></tr>
+              <tr><td><code>POST /v1/messages</code></td><td>Translates streaming and non-streaming Messages requests</td></tr>
+              <tr><td><code>POST /v1/messages/count_tokens</code></td><td>Token estimate so Claude Code preflight checks pass</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Windows <code>pythonw.exe</code> version-mismatch fix</h2>
+        <div class="code-box">
+          <div class="code-bar"><span>proxy/start-gemini-proxy.ps1</span><button class="copy-btn">Copy</button></div>
+          <pre><code>$pythonExe = (&amp; python -c "import sys; print(sys.executable)" 2&gt;$null).Trim()
 $pythonw = Join-Path (Split-Path $pythonExe) "pythonw.exe"
 Start-Process -FilePath $pythonw -ArgumentList "`"$scriptPath`"" -WindowStyle Hidden</code></pre>
-          </div>
-          <p>The proxy also passes <code>log_config=None</code> to <code>uvicorn.run()</code> and logs to <code>gemini_proxy.log</code> so running with <code>sys.stdout = None</code> under <code>pythonw.exe</code> never crashes.</p>
+        </div>
 
-          <h2>Dependencies and manual launch</h2>
-          <div class="code-box">
-            <div class="code-bar"><span>PowerShell (needed only for Gemini)</span><button class="copy-btn">Copy</button></div>
-            <pre><code>pip install fastapi uvicorn httpx
+        <h2>Dependencies and manual launch</h2>
+        <div class="code-box">
+          <div class="code-bar"><span>PowerShell (needed only for Gemini)</span><button class="copy-btn">Copy</button></div>
+          <pre><code>pip install fastapi uvicorn httpx
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\start-gemini-proxy.ps1" -Wait
 Invoke-RestMethod http://127.0.0.1:8318/health</code></pre>
-          </div>
+        </div>
 
-          <div class="pager">
-            <a href="#ccuse" data-nav="ccuse"><span>Previous</span>ccuse switcher</a>
-            <a href="#research" data-nav="research" class="next"><span>Next page</span>Providers and research</a>
-          </div>
-        </section>
+        <div class="pager">
+          <a href="#ccuse" data-nav="ccuse"><span>Previous</span>ccuse switcher</a>
+          <a href="#research" data-nav="research" class="next"><span>Next page</span>Providers &amp; research</a>
+        </div>
+      </section>
 
-        <!-- ============ PAGE 4: PROVIDERS & RESEARCH ============ -->
-        <section id="research" class="page">
-          <div class="page-head">
-            <h1>Providers, rate limits, and research</h1>
-            <p class="lead">Protocol compatibility, live-tested free-tier model status (December 2026), rate-limit trade-offs, privacy rules, and foundational references.</p>
-          </div>
+      <!-- ============ PAGE 4: PROVIDERS & RESEARCH ============ -->
+      <section id="research" class="page">
+        <div class="page-banner emerald">
+          <h1>Providers, rate limits, and research</h1>
+          <p class="lead">Protocol compatibility, live-tested free-tier models (December 2026), rate-limit economics, privacy trade-offs, and foundational papers.</p>
+        </div>
 
-          <h2>Protocol compatibility</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Provider</th><th>Native <code>/v1/messages</code></th><th>OpenAI <code>/v1</code></th><th>Proxy needed</th><th>Auth variable</th></tr></thead>
-              <tbody>
-                <tr><td><strong>OpenRouter</strong> (<code>openrouter.ai/api</code>)</td><td><span class="badge ok">Yes</span></td><td><span class="badge ok">Yes</span></td><td>No</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
-                <tr><td><strong>NaraRouter</strong> (<code>router.bynara.id</code>)</td><td><span class="badge ok">Yes</span></td><td><span class="badge ok">Yes</span></td><td>No</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
-                <tr><td><strong>Google Gemini API</strong></td><td><span class="badge err">No</span></td><td><span class="badge info">Partial</span></td><td>Yes</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
-                <tr><td><strong>Custom Anthropic gateways</strong></td><td><span class="badge ok">Yes</span></td><td>Varies</td><td>No</td><td><code>AUTH_TOKEN</code> or <code>API_KEY</code></td></tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Protocol compatibility</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Provider</th><th>Native <code>/v1/messages</code></th><th>OpenAI <code>/v1</code></th><th>Proxy needed</th><th>Auth variable</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OpenRouter</strong> (<code>openrouter.ai/api</code>)</td><td><span class="badge ok">Yes</span></td><td><span class="badge ok">Yes</span></td><td>No</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
+              <tr><td><strong>NaraRouter</strong> (<code>router.bynara.id</code>)</td><td><span class="badge ok">Yes</span></td><td><span class="badge ok">Yes</span></td><td>No</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
+              <tr><td><strong>Google Gemini API</strong></td><td><span class="badge err">No</span></td><td><span class="badge info">Partial</span></td><td>Yes</td><td><code>ANTHROPIC_AUTH_TOKEN</code></td></tr>
+              <tr><td><strong>Custom Anthropic gateways</strong></td><td><span class="badge ok">Yes</span></td><td>Varies</td><td>No</td><td><code>AUTH_TOKEN</code> or <code>API_KEY</code></td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Live-tested free models</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Provider</th><th>Model ID</th><th>Status</th><th>Notes</th></tr></thead>
-              <tbody>
-                <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-super-vl:free</code></td><td><span class="badge ok">Working</span></td><td>Recommended default for Claude Code</td></tr>
-                <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-lightning:free</code></td><td><span class="badge ok">Working</span></td><td>Fast model for Haiku and background slot</td></tr>
-                <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</code></td><td><span class="badge ok">Working</span></td><td>Reasoning-capable fallback</td></tr>
-                <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3-ultra-550b-a55b:free</code></td><td><span class="badge warn">Degraded</span></td><td>Free ($0/$0), upstream NVIDIA 400 during test</td></tr>
-                <tr><td>Gemini API</td><td><code>gemini-3.1-flash-lite</code></td><td><span class="badge ok">Working</span></td><td>Recommended Gemini free-tier default</td></tr>
-                <tr><td>Gemini API</td><td><code>gemini-3-flash-preview</code></td><td><span class="badge warn">20/day cap</span></td><td>Hits Free Tier daily quota quickly</td></tr>
-                <tr><td>NaraRouter</td><td><code>glm-5.3-flash-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance and window</td></tr>
-                <tr><td>NaraRouter</td><td><code>mistral-medium-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance and window</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Live-tested free models</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Provider</th><th>Model ID</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-super-vl:free</code></td><td><span class="badge ok">Working</span></td><td>Recommended default for Claude Code</td></tr>
+              <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3.5-lightning:free</code></td><td><span class="badge ok">Working</span></td><td>Fast model for Haiku and background slot</td></tr>
+              <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free</code></td><td><span class="badge ok">Working</span></td><td>Reasoning-capable fallback</td></tr>
+              <tr><td>OpenRouter</td><td><code>nvidia/nemotron-3-ultra-550b-a55b:free</code></td><td><span class="badge warn">Degraded</span></td><td>Free ($0/$0), upstream NVIDIA 400 during test</td></tr>
+              <tr><td>Gemini API</td><td><code>gemini-3.1-flash-lite</code></td><td><span class="badge ok">Working</span></td><td>Recommended Gemini free-tier default</td></tr>
+              <tr><td>Gemini API</td><td><code>gemini-3-flash-preview</code></td><td><span class="badge warn">20/day cap</span></td><td>Hits Free Tier daily quota quickly</td></tr>
+              <tr><td>NaraRouter</td><td><code>glm-5.3-flash-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance and window</td></tr>
+              <tr><td>NaraRouter</td><td><code>mistral-medium-free</code></td><td><span class="badge warn">Credit-gated</span></td><td>Depends on account balance and window</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Free-tier rate limits</h2>
-          <div class="metrics">
-            <div class="metric"><strong>20 RPM / 50 RPD</strong><span>OpenRouter free tier (&lt; $10 lifetime credits). Resets 00:00 UTC.</span></div>
-            <div class="metric"><strong>20 RPM / 1,000 RPD</strong><span>OpenRouter after $10+ lifetime credit purchase.</span></div>
-            <div class="metric"><strong>3–10x multiplier</strong><span>One coding prompt fires multiple tool calls, consuming daily caps faster.</span></div>
-          </div>
+        <h2>Free-tier rate limits</h2>
+        <div class="cards-3">
+          <div class="stat-card indigo"><strong>20 RPM / 50 RPD</strong><span>OpenRouter free tier (&lt; $10 lifetime credits). Resets 00:00 UTC.</span></div>
+          <div class="stat-card emerald"><strong>20 RPM / 1,000 RPD</strong><span>OpenRouter after $10+ lifetime credit purchase.</span></div>
+          <div class="stat-card amber"><strong>3–10x multiplier</strong><span>One coding prompt fires multiple tool calls per turn.</span></div>
+        </div>
 
-          <div class="callout warn">
-            <strong>Privacy warning:</strong> Free NVIDIA endpoints on OpenRouter and many free gateways may log prompts and outputs for security and product improvement. Do not send API keys, passwords, or confidential code.
-          </div>
+        <div class="callout warn">
+          <strong>Privacy warning:</strong> Free NVIDIA endpoints on OpenRouter and many free gateways may log prompts and outputs. Do not send API keys, passwords, or confidential code.
+        </div>
 
-          <h2>Official docs and papers</h2>
-          <ul class="clean">
-            <li><a class="link" href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">Claude Code model and gateway configuration</a></li>
-            <li><a class="link" href="https://code.claude.com/docs/en/auto-mode-classifier-billing" target="_blank" rel="noopener">Claude Code auto-mode classifier billing</a></li>
-            <li><a class="link" href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter models, pricing, and limits</a></li>
-            <li><a class="link" href="https://aistudio.google.com/docs/rate-limits" target="_blank" rel="noopener">Google AI Studio Gemini rate limits</a></li>
-            <li><a class="link" href="https://opencode.ai/docs" target="_blank" rel="noopener">OpenCode documentation and config schema</a></li>
-            <li><a class="link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)</a></li>
-            <li><a class="link" href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)</a></li>
-          </ul>
+        <h2>Official docs and papers</h2>
+        <ul class="clean">
+          <li><a class="link" href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">Claude Code model and gateway configuration</a></li>
+          <li><a class="link" href="https://code.claude.com/docs/en/auto-mode-classifier-billing" target="_blank" rel="noopener">Claude Code auto-mode classifier billing</a></li>
+          <li><a class="link" href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter models, pricing, and limits</a></li>
+          <li><a class="link" href="https://aistudio.google.com/docs/rate-limits" target="_blank" rel="noopener">Google AI Studio Gemini rate limits</a></li>
+          <li><a class="link" href="https://opencode.ai/docs" target="_blank" rel="noopener">OpenCode documentation and config schema</a></li>
+          <li><a class="link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)</a></li>
+          <li><a class="link" href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer: Language Models Can Teach Themselves to Use Tools (Schick et al., 2023)</a></li>
+        </ul>
 
-          <div class="pager">
-            <a href="#proxy" data-nav="proxy"><span>Previous</span>Gemini proxy</a>
-            <a href="#opencode" data-nav="opencode" class="next"><span>Next page</span>OpenCode v2</a>
-          </div>
-        </section>
+        <div class="pager">
+          <a href="#proxy" data-nav="proxy"><span>Previous</span>Gemini proxy</a>
+          <a href="#opencode" data-nav="opencode" class="next"><span>Next page</span>OpenCode v2</a>
+        </div>
+      </section>
 
-        <!-- ============ PAGE 5: OPENCODE ============ -->
-        <section id="opencode" class="page">
-          <div class="page-head">
-            <h1>OpenCode v2 setup on Windows</h1>
-            <p class="lead">OpenCode (<code>@opencode/cli</code> from <code>anomalyco/opencode</code>) ships with built-in free models and connects to any OpenAI-compatible gateway using its v2 schema.</p>
-          </div>
+      <!-- ============ PAGE 5: OPENCODE ============ -->
+      <section id="opencode" class="page">
+        <div class="page-banner amber">
+          <h1>OpenCode v2 setup on Windows</h1>
+          <p class="lead">OpenCode (<code>@opencode/cli</code> from <code>anomalyco/opencode</code>) ships with built-in free models and supports any OpenAI-compatible gateway.</p>
+        </div>
 
-          <h2>Install globally</h2>
-          <div class="code-box">
-            <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
-            <pre><code>npm install -g @opencode/cli
+        <h2>Install globally</h2>
+        <div class="code-box">
+          <div class="code-bar"><span>CMD or PowerShell</span><button class="copy-btn">Copy</button></div>
+          <pre><code>npm install -g @opencode/cli
 opencode --version</code></pre>
-          </div>
-          <p class="secondary">The npm package downloads native Windows binaries during install, which can take a few minutes on slower connections.</p>
+        </div>
 
-          <h2>Configure <code>opencode.json</code></h2>
-          <p>OpenCode v2 uses <code>providers</code>, <code>package</code>, and <code>settings</code> (the older <code>provider</code> key is deprecated). Save this file to <code>%USERPROFILE%\.config\opencode\opencode.json</code>:</p>
-          <div class="code-box">
-            <div class="code-bar"><span>examples/opencode.example.json</span><button class="copy-btn">Copy</button></div>
-            <pre><code>{
+        <h2>Configure <code>opencode.json</code> (v2 schema)</h2>
+        <p>OpenCode v2 uses <code>providers</code>, <code>package</code>, and <code>settings</code> (the older <code>provider</code> key is deprecated). Save to <code>%USERPROFILE%\.config\opencode\opencode.json</code>:</p>
+        <div class="code-box">
+          <div class="code-bar"><span>examples/opencode.example.json</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/deepseek-v4.1-flash-free",
   "small_model": "opencode/deepseek-v4.1-flash-free",
@@ -1082,29 +1129,28 @@ opencode --version</code></pre>
     }
   }
 }</code></pre>
-          </div>
+        </div>
 
-          <h2>Daily commands</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Command</th><th>What it does</th></tr></thead>
-              <tbody>
-                <tr><td><code>opencode</code></td><td>Launch the interactive coding interface in the current folder</td></tr>
-                <tr><td><code>opencode models</code></td><td>List configured custom and built-in free models</td></tr>
-                <tr><td><code>opencode run "prompt"</code></td><td>Run a one-shot non-interactive prompt</td></tr>
-                <tr><td><code>opencode run -m bynara/glm-5.3-flash-free "prompt"</code></td><td>Target a specific provider and model</td></tr>
-                <tr><td><code>/models</code> <span class="muted-note">(in TUI)</span></td><td>Switch models interactively</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Daily commands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>opencode</code></td><td>Launch the interactive coding interface in the current folder</td></tr>
+              <tr><td><code>opencode models</code></td><td>List configured custom and built-in free models</td></tr>
+              <tr><td><code>opencode run "prompt"</code></td><td>Run a one-shot non-interactive prompt</td></tr>
+              <tr><td><code>opencode run -m bynara/glm-5.3-flash-free "prompt"</code></td><td>Target a specific provider and model</td></tr>
+              <tr><td><code>/models</code> <span class="muted-note">(in TUI)</span></td><td>Switch models interactively</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div class="pager">
-            <a href="#research" data-nav="research"><span>Previous</span>Providers and research</a>
-            <a href="#claude" data-nav="claude" class="next"><span>Back to start</span>Claude Code guide</a>
-          </div>
-        </section>
+        <div class="pager">
+          <a href="#research" data-nav="research"><span>Previous</span>Providers &amp; research</a>
+          <a href="#claude" data-nav="claude" class="next"><span>Back to start</span>Claude Code guide</a>
+        </div>
+      </section>
 
-      </div>
     </main>
   </div>
 

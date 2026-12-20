@@ -1,73 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 352" width="920" height="352" role="img" aria-label="Multi-provider routing architecture diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="Multi-provider routing architecture diagram">
   <defs>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    <linearGradient id="bgWash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F9FC"/>
+      <stop offset="50%" stop-color="#EEF0FF"/>
+      <stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+    <linearGradient id="claudeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#533AFD"/>
+      <stop offset="100%" stop-color="#1C1E54"/>
+    </linearGradient>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#533AFD"/>
     </marker>
-    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    <marker id="arrowRuby" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA2261"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
     </marker>
   </defs>
 
-  <rect width="920" height="352" rx="12" fill="#FFFFFF" stroke="#DDE2EA" stroke-width="1.5"/>
+  <rect width="920" height="360" rx="16" fill="url(#bgWash)" stroke="#DCE3EC" stroke-width="1.5"/>
 
-  <!-- Subtle dot grid -->
-  <text x="32" y="36" fill="#0F172A" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Multi-provider routing</text>
-  <text x="32" y="55" fill="#475569" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="12">One CLI, one switcher, direct Anthropic gateways, and an optional local Gemini translator</text>
+  <text x="32" y="38" fill="#0D253D" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Multi-Provider Routing Architecture</text>
+  <text x="32" y="57" fill="#486581" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12">One CLI, one switcher (ccuse), direct Anthropic gateways, plus local Gemini translation</text>
 
-  <!-- Connectors -->
-  <path d="M 272 111 L 222 111 L 222 152 L 208 152" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
-  <path d="M 206 178 C 312 178, 384 111, 496 111" fill="none" stroke="#065F46" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <path d="M 206 190 L 496 190" fill="none" stroke="#065F46" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <path d="M 206 206 C 312 206, 360 282, 488 282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
-  <path d="M 688 282 L 732 282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
-  <path d="M 682 111 L 732 142" fill="none" stroke="#065F46" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
-  <path d="M 682 190 L 732 162" fill="none" stroke="#065F46" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <!-- Routing paths -->
+  <path d="M 272 114 L 222 114 L 222 154 L 208 154" fill="none" stroke="#EA2261" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowRuby)"/>
+  <path d="M 206 182 C 312 182, 384 114, 496 114" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <path d="M 206 196 L 496 196" fill="none" stroke="#533AFD" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+  <path d="M 206 210 C 312 210, 360 288, 488 288" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrowSky)"/>
+  <path d="M 688 288 L 732 288" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrowSky)"/>
+  <path d="M 682 114 L 732 146" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+  <path d="M 682 196 L 732 164" fill="none" stroke="#533AFD" stroke-width="1.8" marker-end="url(#arrowIndigo)"/>
 
-  <!-- Route labels -->
-  <rect x="292" y="159" width="154" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="369" y="174" text-anchor="middle" fill="#065F46" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">Direct /v1/messages</text>
+  <!-- Pill labels -->
+  <rect x="288" y="162" width="158" height="23" rx="11.5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="367" y="177" text-anchor="middle" fill="#047857" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">Direct /v1/messages</text>
 
-  <rect x="292" y="292" width="144" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="364" y="307" text-anchor="middle" fill="#334155" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">Translated locally</text>
+  <rect x="288" y="298" width="150" height="23" rx="11.5" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/>
+  <text x="363" y="313" text-anchor="middle" fill="#0369A1" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">Translated locally</text>
 
   <!-- Claude Code -->
-  <rect x="30" y="138" width="176" height="94" rx="10" fill="#0F172A"/>
-  <text x="118" y="170" text-anchor="middle" fill="#FFFFFF" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Claude Code</text>
-  <text x="118" y="190" text-anchor="middle" fill="#93C5FD" font-family="IBM Plex Mono, Consolas, monospace" font-size="11">POST /v1/messages</text>
-  <text x="118" y="210" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">~/.claude/settings.json</text>
+  <rect x="28" y="140" width="178" height="96" rx="12" fill="url(#claudeGrad)"/>
+  <text x="117" y="174" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="800">Claude Code</text>
+  <text x="117" y="194" text-anchor="middle" fill="#C7D2FE" font-family="JetBrains Mono, Consolas, monospace" font-size="11">POST /v1/messages</text>
+  <text x="117" y="213" text-anchor="middle" fill="#A5B4FC" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">~/.claude/settings.json</text>
 
   <!-- ccuse -->
-  <rect x="272" y="82" width="174" height="58" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
-  <text x="359" y="106" text-anchor="middle" fill="#1E40AF" font-family="IBM Plex Mono, Consolas, monospace" font-size="13.5" font-weight="700">ccuse</text>
-  <text x="359" y="125" text-anchor="middle" fill="#1E3A8A" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">providers.json -&gt; settings</text>
+  <rect x="272" y="84" width="174" height="60" rx="11" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="2"/>
+  <text x="359" y="109" text-anchor="middle" fill="#BE185D" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700">ccuse</text>
+  <text x="359" y="128" text-anchor="middle" fill="#486581" font-family="JetBrains Mono, Consolas, monospace" font-size="10">providers.json -&gt; settings</text>
 
   <!-- OpenRouter -->
-  <rect x="500" y="82" width="182" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="591" y="106" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">OpenRouter</text>
-  <text x="591" y="125" text-anchor="middle" fill="#065F46" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">openrouter.ai/api</text>
+  <rect x="500" y="84" width="182" height="60" rx="11" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.8"/>
+  <text x="591" y="109" text-anchor="middle" fill="#0D253D" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">OpenRouter</text>
+  <text x="591" y="128" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, Consolas, monospace" font-size="10">openrouter.ai/api</text>
 
   <!-- NaraRouter -->
-  <rect x="500" y="160" width="182" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
-  <text x="591" y="184" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">NaraRouter / Custom</text>
-  <text x="591" y="203" text-anchor="middle" fill="#065F46" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">router.bynara.id</text>
+  <rect x="500" y="164" width="182" height="60" rx="11" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="591" y="189" text-anchor="middle" fill="#0D253D" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">NaraRouter / Custom</text>
+  <text x="591" y="208" text-anchor="middle" fill="#4434D4" font-family="JetBrains Mono, Consolas, monospace" font-size="10">router.bynara.id</text>
 
   <!-- Gemini proxy -->
-  <rect x="492" y="246" width="196" height="72" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
-  <text x="590" y="271" text-anchor="middle" fill="#0F172A" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" font-weight="700">gemini_proxy.py</text>
-  <text x="590" y="289" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">127.0.0.1:8318</text>
-  <text x="590" y="305" text-anchor="middle" fill="#475569" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="10">SSE + thoughtSignature LRU</text>
+  <rect x="492" y="250" width="196" height="74" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="590" y="276" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">gemini_proxy.py</text>
+  <text x="590" y="294" text-anchor="middle" fill="#334E68" font-family="JetBrains Mono, Consolas, monospace" font-size="10">127.0.0.1:8318</text>
+  <text x="590" y="311" text-anchor="middle" fill="#486581" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="10">SSE + thoughtSignature LRU</text>
 
   <!-- Free & Paid Models -->
-  <rect x="736" y="120" width="154" height="62" rx="10" fill="#EFF1F5" stroke="#DDE2EA" stroke-width="1.4"/>
-  <text x="813" y="147" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Gateway models</text>
-  <text x="813" y="165" text-anchor="middle" fill="#475569" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="10">Nemotron, GLM, Mistral</text>
+  <rect x="736" y="122" width="154" height="64" rx="11" fill="#0D253D"/>
+  <text x="813" y="150" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Gateway Models</text>
+  <text x="813" y="169" text-anchor="middle" fill="#93C5FD" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="10">Nemotron · GLM · Mistral</text>
 
   <!-- Google Gemini -->
-  <rect x="736" y="246" width="154" height="72" rx="10" fill="#EFF1F5" stroke="#DDE2EA" stroke-width="1.4"/>
-  <text x="813" y="274" text-anchor="middle" fill="#0F172A" font-family="Instrument Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Google Gemini</text>
-  <text x="813" y="293" text-anchor="middle" fill="#1E40AF" font-family="IBM Plex Mono, Consolas, monospace" font-size="10">generateContent</text>
-  <text x="813" y="309" text-anchor="middle" fill="#475569" font-family="IBM Plex Mono, Consolas, monospace" font-size="9.5">v1beta REST / SSE</text>
+  <rect x="736" y="250" width="154" height="74" rx="11" fill="#0D253D"/>
+  <text x="813" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Google Gemini</text>
+  <text x="813" y="297" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono, Consolas, monospace" font-size="10">generateContent</text>
+  <text x="813" y="313" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">v1beta REST / SSE</text>
 </svg>
