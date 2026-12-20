@@ -13,6 +13,9 @@
 # OpenCode v2 Setup (Windows)
 
 <p align="center">
+  <img src="../assets/opencode-terminal-art.jpg" alt="OpenCode amber glass terminal illustration" width="100%" />
+</p>
+<p align="center">
   <img src="../assets/opencode-arch-diagram.svg" alt="OpenCode v2 schema migration and routing diagram" width="100%" />
 </p>
 

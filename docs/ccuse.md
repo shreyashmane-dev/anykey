@@ -13,6 +13,9 @@
 # `ccuse` — Instant Multi-Provider Switcher
 
 <p align="center">
+  <img src="../assets/ccuse-workflow-art.jpg" alt="ccuse multi-provider switcher dial illustration" width="100%" />
+</p>
+<p align="center">
   <img src="../assets/ccuse-flow-diagram.svg" alt="Step-by-step diagram showing how ccuse switches Claude Code providers" width="100%" />
 </p>
 

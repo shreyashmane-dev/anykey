@@ -13,6 +13,9 @@
 # Free Models Catalog & Selection Guide
 
 <p align="center">
+  <img src="../assets/free-models-art.jpg" alt="Free AI models multi-provider crystal routing illustration" width="100%" />
+</p>
+<p align="center">
   <img src="../assets/free-models-matrix.svg" alt="Free-tier rate limits and context window comparison chart" width="100%" />
 </p>
 

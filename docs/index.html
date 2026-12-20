@@ -1277,6 +1277,10 @@ claude</code></pre>
         </div>
 
         <figure class="art-card">
+          <img src="assets/ccuse-workflow-art.jpg" alt="Minimalist 3D illustration of a tactile provider switcher dial connected to three translucent API key modules" />
+          <figcaption><strong>Visual overview:</strong> tactile multi-provider switching across OpenRouter, Gemini, and custom Anthropic-compatible gateways.</figcaption>
+        </figure>
+        <figure class="art-card">
           <img src="assets/ccuse-flow-diagram.svg" alt="Step-by-step flow diagram showing how ccuse reads providers.json, writes all settings.json slots, manages the local Gemini proxy, and resumes Claude Code" />
           <figcaption><strong>5-step atomic switch:</strong> reads <code>providers.json</code>, updates all 9 env slots (preventing 401/402 conflicts), toggles port <code>8318</code>, and resumes cleanly with <code>claude --continue</code>.</figcaption>
         </figure>
@@ -1432,6 +1436,10 @@ Remove-Item "$env:USERPROFILE\.claude\ccuse.py" -ErrorAction SilentlyContinue
         </div>
 
         <figure class="art-card">
+          <img src="assets/proxy-bridge-art.jpg" alt="Isometric illustration of a translucent glass prism translating API packets between Claude Code and Google Gemini" />
+          <figcaption><strong>Visual overview:</strong> local protocol translator bridge sitting cleanly between Claude Code and Google Gemini.</figcaption>
+        </figure>
+        <figure class="art-card">
           <img src="assets/proxy-pipeline-diagram.svg" alt="Detailed Anthropic /v1/messages to Google Gemini generateContent translation pipeline diagram showing header auth, thoughtSignature LRU cache, JSON schema sanitizer, and SSE translator" />
           <figcaption><strong>Translation pipeline:</strong> forwards your key per request as <code>x-goog-api-key</code>, caches 4,096 <code>thoughtSignature</code> values for tool loops, sanitizes schemas, and emits Anthropic SSE events.</figcaption>
         </figure>
@@ -1496,6 +1504,10 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
           <p class="lead">All 30 live-verified free models across OpenRouter (14), OpenCode v2 (10), Google Gemini (4), and NaraRouter (2) — verified December 20, 2026.</p>
         </div>
 
+        <figure class="art-card">
+          <img src="assets/free-models-art.jpg" alt="Minimalist studio artwork of translucent jewel-toned glass prisms representing free AI model providers" />
+          <figcaption><strong>Visual overview:</strong> multi-provider free-tier models routed across OpenRouter, Google Gemini, OpenCode v2, and NaraRouter.</figcaption>
+        </figure>
         <figure class="art-card">
           <img src="assets/free-models-matrix.svg" alt="Bar chart comparing daily request caps and context windows across OpenRouter, Google Gemini, OpenCode v2, and NaraRouter free models" />
           <figcaption><strong>At a glance:</strong> daily request caps (RPD), OpenRouter 1M+ context windows, and the breakdown of all 30 live-verified free models.</figcaption>
@@ -1626,6 +1638,10 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
           <p class="lead">OpenCode (<code>@opencode/cli</code> from <code>anomalyco/opencode</code>) includes built-in free models and supports custom OpenAI-compatible gateways via its v2 schema.</p>
         </div>
 
+        <figure class="art-card">
+          <img src="assets/opencode-terminal-art.jpg" alt="Minimalist 3D illustration of an amber and deep-navy glass terminal window" />
+          <figcaption><strong>Visual overview:</strong> OpenCode v2 — built-in free fallback models and custom OpenAI-compatible <code>/v1</code> routing.</figcaption>
+        </figure>
         <figure class="art-card">
           <img src="assets/opencode-arch-diagram.svg" alt="OpenCode v2 schema migration (provider to providers, npm to package, options to settings) and routing diagram" />
           <figcaption><strong>OpenCode v2 explained:</strong> required v1 → v2 config key renames alongside built-in free models and custom OpenAI-compatible <code>/v1</code> routing.</figcaption>
