@@ -1,3 +1,13 @@
+<!-- Visual Navigation Tabs (Page 1 of 5 — Active: Claude Code) -->
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/%F0%9F%93%98_Claude_Code-E07B5A?style=for-the-badge" alt="Claude Code (Active)" /></a>
+  <a href="docs/ccuse.md"><img src="https://img.shields.io/badge/%E2%9A%A1_ccuse-21262D?style=for-the-badge" alt="ccuse" /></a>
+  <a href="docs/gemini-proxy.md"><img src="https://img.shields.io/badge/%F0%9F%94%8C_Gemini_Proxy-21262D?style=for-the-badge" alt="Gemini Proxy" /></a>
+  <a href="docs/providers-and-research.md"><img src="https://img.shields.io/badge/%F0%9F%94%AC_Providers_%26_Research-21262D?style=for-the-badge" alt="Providers & Research" /></a>
+  <a href="docs/opencode.md"><img src="https://img.shields.io/badge/%F0%9F%92%BB_OpenCode-21262D?style=for-the-badge" alt="OpenCode" /></a>
+  <a href="https://shreyashmane-dev.github.io/anykey/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Interactive_Site-0EA5E9?style=for-the-badge" alt="Interactive Site" /></a>
+</p>
+
 <p align="center">
   <img src="assets/hero-banner.jpg" alt="anykey Banner" width="100%" />
 </p>
@@ -14,17 +24,6 @@
   <img src="https://img.shields.io/badge/OpenCode-v2.6.6+-38BDF8?style=flat-square" alt="OpenCode" />
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/License-MIT-34D399?style=flat-square" alt="MIT License" />
-</p>
-
----
-
-<!-- Navigation Tabs (Page 1 of 5) -->
-<p align="center">
-  <strong>&#128216; Page 1: Claude Code Guide</strong> &nbsp;|&nbsp;
-  <a href="docs/ccuse.md">&#9889; Page 2: ccuse Switcher</a> &nbsp;|&nbsp;
-  <a href="docs/gemini-proxy.md">&#128268; Page 3: Gemini Proxy</a> &nbsp;|&nbsp;
-  <a href="docs/providers-and-research.md">&#128300; Page 4: Providers &amp; Research</a> &nbsp;|&nbsp;
-  <a href="docs/opencode.md">&#128187; Page 5: OpenCode</a>
 </p>
 
 ---

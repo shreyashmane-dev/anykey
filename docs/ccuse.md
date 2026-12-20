@@ -1,10 +1,11 @@
-<!-- Navigation Tabs (Page 2 of 5) -->
+<!-- Visual Navigation Tabs (Page 2 of 5 — Active: ccuse) -->
 <p align="center">
-  <a href="../README.md">&#128216; Page 1: Claude Code Guide</a> &nbsp;|&nbsp;
-  <strong>&#9889; Page 2: ccuse Switcher</strong> &nbsp;|&nbsp;
-  <a href="gemini-proxy.md">&#128268; Page 3: Gemini Proxy</a> &nbsp;|&nbsp;
-  <a href="providers-and-research.md">&#128300; Page 4: Providers &amp; Research</a> &nbsp;|&nbsp;
-  <a href="opencode.md">&#128187; Page 5: OpenCode</a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/%F0%9F%93%98_Claude_Code-21262D?style=for-the-badge" alt="Claude Code" /></a>
+  <a href="ccuse.md"><img src="https://img.shields.io/badge/%E2%9A%A1_ccuse-E07B5A?style=for-the-badge" alt="ccuse (Active)" /></a>
+  <a href="gemini-proxy.md"><img src="https://img.shields.io/badge/%F0%9F%94%8C_Gemini_Proxy-21262D?style=for-the-badge" alt="Gemini Proxy" /></a>
+  <a href="providers-and-research.md"><img src="https://img.shields.io/badge/%F0%9F%94%AC_Providers_%26_Research-21262D?style=for-the-badge" alt="Providers & Research" /></a>
+  <a href="opencode.md"><img src="https://img.shields.io/badge/%F0%9F%92%BB_OpenCode-21262D?style=for-the-badge" alt="OpenCode" /></a>
+  <a href="https://shreyashmane-dev.github.io/anykey/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Interactive_Site-0EA5E9?style=for-the-badge" alt="Interactive Site" /></a>
 </p>
 
 ---
