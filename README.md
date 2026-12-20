@@ -61,7 +61,7 @@ On Windows, Claude Code typically lives at `%USERPROFILE%\.local\bin\claude.exe`
 
 ### 2. Install `ccuse` and the optional Gemini proxy
 ```powershell
-git clone https://github.com/<your-username>/anykey.git
+git clone https://github.com/shreyashmane-dev/anykey.git
 cd anykey
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
