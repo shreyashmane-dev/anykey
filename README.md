@@ -5,6 +5,7 @@
   <a href="docs/gemini-proxy.md"><img src="https://img.shields.io/badge/%F0%9F%94%8C_Gemini_Proxy-21262D?style=for-the-badge" alt="Gemini Proxy" /></a>
   <a href="docs/providers-and-research.md"><img src="https://img.shields.io/badge/%F0%9F%94%AC_Providers_%26_Research-21262D?style=for-the-badge" alt="Providers & Research" /></a>
   <a href="docs/opencode.md"><img src="https://img.shields.io/badge/%F0%9F%92%BB_OpenCode-21262D?style=for-the-badge" alt="OpenCode" /></a>
+  <a href="https://shreyashmane-dev.github.io/anykey/#builder"><img src="https://img.shields.io/badge/%F0%9F%9B%A0%EF%B8%8F_Config_Builder-7C3AED?style=for-the-badge" alt="Interactive Config Builder" /></a>
   <a href="https://shreyashmane-dev.github.io/anykey/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Interactive_Site-0EA5E9?style=for-the-badge" alt="Interactive Site" /></a>
 </p>
 
