@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Step-by-step diagram explaining how ccuse switches Claude Code providers safely">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="55%" stop-color="#EA2261"/>
+      <stop offset="100%" stop-color="#533AFD"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#486581"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA2261"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="16" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="1.5"/>
+  <rect width="960" height="68" rx="16" fill="url(#hdr)"/>
+  <rect y="48" width="960" height="20" fill="url(#hdr)"/>
+  <text x="30" y="32" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">How ccuse Switches Claude Code Providers in One Command</text>
+  <text x="30" y="53" fill="#FCE7F3" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12">Atomic update flow — preserves unrelated settings, prevents 401/402 conflicts, and auto-manages the Gemini proxy</text>
+
+  <!-- Step 1 -->
+  <rect x="26" y="102" width="166" height="156" rx="12" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.6"/>
+  <circle cx="50" cy="126" r="13" fill="#EA2261"/>
+  <text x="50" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800">1</text>
+  <text x="72" y="131" fill="#831843" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">Run Command</text>
+  <rect x="38" y="150" width="142" height="36" rx="7" fill="#0D253D"/>
+  <text x="48" y="172" fill="#F9A8D4" font-family="JetBrains Mono, Consolas, monospace" font-size="11">ccuse openrouter</text>
+  <text x="38" y="208" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">Works in CMD,</text>
+  <text x="38" y="224" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">PowerShell &amp; VS Code</text>
+  <text x="38" y="242" fill="#BE185D" font-family="JetBrains Mono, monospace" font-size="9.5">Optional: [model-id]</text>
+
+  <line x1="192" y1="180" x2="218" y2="180" stroke="#EA2261" stroke-width="2" marker-end="url(#arrPink)"/>
+
+  <!-- Step 2 -->
+  <rect x="224" y="102" width="174" height="156" rx="12" fill="#EEF0FF" stroke="#C7D2FE" stroke-width="1.6"/>
+  <circle cx="248" cy="126" r="13" fill="#533AFD"/>
+  <text x="248" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800">2</text>
+  <text x="270" y="131" fill="#312E81" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">Read Profile</text>
+  <rect x="236" y="150" width="150" height="24" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="311" y="166" text-anchor="middle" fill="#4434D4" font-family="JetBrains Mono, Consolas, monospace" font-size="10">~/.claude/providers.json</text>
+  <text x="238" y="196" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">• baseUrl &amp; authMode</text>
+  <text x="238" y="214" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">• private apiKey</text>
+  <text x="238" y="232" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">• main / opus / fast</text>
+  <text x="238" y="248" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11">• proxy: true / false</text>
+
+  <line x1="398" y1="180" x2="424" y2="180" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="430" y="102" width="194" height="156" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.6"/>
+  <circle cx="454" cy="126" r="13" fill="#0284C7"/>
+  <text x="454" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800">3</text>
+  <text x="476" y="131" fill="#0C4A6E" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">Write settings.json</text>
+  <text x="444" y="160" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="9.5">ANTHROPIC_BASE_URL</text>
+  <text x="444" y="176" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="9.5">ANTHROPIC_AUTH_TOKEN</text>
+  <text x="444" y="192" fill="#991B1B" font-family="JetBrains Mono, monospace" font-size="9.5">ANTHROPIC_API_KEY = ""</text>
+  <text x="444" y="208" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="9.5">ANTHROPIC_MODEL + tiers</text>
+  <text x="444" y="224" fill="#047857" font-family="JetBrains Mono, monospace" font-size="9.5">ANTHROPIC_SMALL_FAST_MODEL</text>
+  <text x="444" y="244" fill="#486581" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.2">Stops 401 conflict &amp; 402 Haiku</text>
+
+  <line x1="624" y1="180" x2="650" y2="180" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <rect x="656" y="102" width="136" height="156" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.6"/>
+  <circle cx="680" cy="126" r="13" fill="#D97706"/>
+  <text x="680" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800">4</text>
+  <text x="700" y="131" fill="#78350F" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12.5" font-weight="800">Proxy Sync</text>
+  <text x="668" y="160" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="9.5">proxy: true</text>
+  <text x="668" y="176" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">→ Starts :8318</text>
+  <text x="668" y="191" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">silently via pythonw</text>
+  <text x="668" y="218" fill="#047857" font-family="JetBrains Mono, monospace" font-size="9.5">proxy: false</text>
+  <text x="668" y="234" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">→ Stops :8318</text>
+  <text x="668" y="249" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">cleanly</text>
+
+  <line x1="792" y1="180" x2="816" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Step 5 -->
+  <rect x="822" y="102" width="114" height="156" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.6"/>
+  <circle cx="844" cy="126" r="13" fill="#059669"/>
+  <text x="844" y="131" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800">5</text>
+  <text x="864" y="131" fill="#065F46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12.5" font-weight="800">Resume</text>
+  <rect x="831" y="150" width="96" height="44" rx="7" fill="#0D253D"/>
+  <text x="879" y="168" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="10">claude</text>
+  <text x="879" y="184" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="9.5">--continue</text>
+  <text x="832" y="216" fill="#065F46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">Same chat</text>
+  <text x="832" y="231" fill="#065F46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">history on</text>
+  <text x="832" y="246" fill="#065F46" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10.5">new provider!</text>
+
+  <!-- Bottom Safety Strip -->
+  <rect x="26" y="284" width="910" height="90" rx="12" fill="#F6F9FC" stroke="#E3E8EE" stroke-width="1.5"/>
+  <text x="48" y="311" fill="#0D253D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12.5" font-weight="800">Extra Safety Built Into Every ccuse Command</text>
+
+  <rect x="48" y="325" width="206" height="34" rx="8" fill="#FFFFFF" stroke="#DCE3EC"/>
+  <text x="151" y="346" text-anchor="middle" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10.5">ccuse key &lt;p&gt; (hidden + len)</text>
+
+  <rect x="268" y="325" width="206" height="34" rx="8" fill="#FFFFFF" stroke="#DCE3EC"/>
+  <text x="371" y="346" text-anchor="middle" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10.5">ccuse add &lt;name&gt; (any URL)</text>
+
+  <rect x="488" y="325" width="206" height="34" rx="8" fill="#FFFFFF" stroke="#DCE3EC"/>
+  <text x="591" y="346" text-anchor="middle" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10.5">Keeps theme &amp; permissions</text>
+
+  <rect x="708" y="325" width="206" height="34" rx="8" fill="#FFFFFF" stroke="#DCE3EC"/>
+  <text x="811" y="346" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10.5">Zero external pip packages</text>
+</svg>

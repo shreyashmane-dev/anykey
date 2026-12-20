@@ -13,7 +13,7 @@
 # OpenCode v2 Setup (Windows)
 
 <p align="center">
-  <img src="../assets/opencode-terminal-art.jpg" alt="OpenCode amber glass terminal illustration" width="100%" />
+  <img src="../assets/opencode-arch-diagram.svg" alt="OpenCode v2 schema migration and routing diagram" width="100%" />
 </p>
 
 [OpenCode](https://opencode.ai/docs) (`@opencode/cli` from `anomalyco/opencode`) is a great companion CLI when your Claude Code gateway hits a daily limit — it ships with built-in free models **and** supports any custom OpenAI-compatible gateway.

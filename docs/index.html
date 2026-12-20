@@ -1277,8 +1277,8 @@ claude</code></pre>
         </div>
 
         <figure class="art-card">
-          <img src="assets/ccuse-workflow-art.jpg" alt="Minimalist 3D illustration of a tactile provider switcher dial connected to three translucent API key modules" />
-          <figcaption>One command swaps Base URL, auth mode, main/fast model slots, and local proxy lifecycle atomically.</figcaption>
+          <img src="assets/ccuse-flow-diagram.svg" alt="Step-by-step flow diagram showing how ccuse reads providers.json, writes all settings.json slots, manages the local Gemini proxy, and resumes Claude Code" />
+          <figcaption><strong>5-step atomic switch:</strong> reads <code>providers.json</code>, updates all 9 env slots (preventing 401/402 conflicts), toggles port <code>8318</code>, and resumes cleanly with <code>claude --continue</code>.</figcaption>
         </figure>
 
         <img class="diagram" src="assets/ccuse-terminal.svg" alt="Command prompt preview showing ccuse switching providers" />
@@ -1432,8 +1432,8 @@ Remove-Item "$env:USERPROFILE\.claude\ccuse.py" -ErrorAction SilentlyContinue
         </div>
 
         <figure class="art-card">
-          <img src="assets/proxy-bridge-art.jpg" alt="Isometric illustration of a translucent glass prism translating API packets between Claude Code and Google Gemini" />
-          <figcaption>Anthropic <code>/v1/messages</code> requests translated locally through <code>gemini_proxy.py</code> into Gemini <code>generateContent</code> SSE streams.</figcaption>
+          <img src="assets/proxy-pipeline-diagram.svg" alt="Detailed Anthropic /v1/messages to Google Gemini generateContent translation pipeline diagram showing header auth, thoughtSignature LRU cache, JSON schema sanitizer, and SSE translator" />
+          <figcaption><strong>Translation pipeline:</strong> forwards your key per request as <code>x-goog-api-key</code>, caches 4,096 <code>thoughtSignature</code> values for tool loops, sanitizes schemas, and emits Anthropic SSE events.</figcaption>
         </figure>
 
         <h2>Field-by-field translation pipeline</h2>
@@ -1497,8 +1497,8 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
         </div>
 
         <figure class="art-card">
-          <img src="assets/free-models-art.jpg" alt="Minimalist studio artwork of translucent jewel-toned glass prisms representing free AI model providers" />
-          <figcaption>Compare free-tier context windows, daily caps, and recommended main + fast model pairs before switching.</figcaption>
+          <img src="assets/free-models-matrix.svg" alt="Bar chart comparing daily request caps and context windows across OpenRouter, Google Gemini, OpenCode v2, and NaraRouter free models" />
+          <figcaption><strong>At a glance:</strong> daily request caps (RPD), OpenRouter 1M+ context windows, and the breakdown of all 30 live-verified free models.</figcaption>
         </figure>
 
         <h2>Recommended main + fast pairs</h2>
@@ -1627,8 +1627,8 @@ Get-Content "$env:USERPROFILE\.claude\gemini_proxy.log" -Tail 20</code></pre>
         </div>
 
         <figure class="art-card">
-          <img src="assets/opencode-terminal-art.jpg" alt="Minimalist 3D illustration of an amber and deep-navy glass terminal window" />
-          <figcaption>Built-in free fallback models plus custom OpenAI-compatible provider routing in <code>opencode.json</code>.</figcaption>
+          <img src="assets/opencode-arch-diagram.svg" alt="OpenCode v2 schema migration (provider to providers, npm to package, options to settings) and routing diagram" />
+          <figcaption><strong>OpenCode v2 explained:</strong> required v1 → v2 config key renames alongside built-in free models and custom OpenAI-compatible <code>/v1</code> routing.</figcaption>
         </figure>
 
         <h2>Install globally</h2>

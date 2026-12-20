@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Detailed Anthropic to Gemini translation pipeline inside gemini_proxy.py">
+  <defs>
+    <linearGradient id="skyHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrInd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#533AFD"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="1.5"/>
+  <rect width="960" height="68" rx="16" fill="url(#skyHdr)"/>
+  <rect y="48" width="960" height="20" fill="url(#skyHdr)"/>
+  <text x="30" y="32" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Anthropic /v1/messages  ⇄  Gemini generateContent Translation Pipeline</text>
+  <text x="30" y="53" fill="#E0F2FE" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12">How proxy/gemini_proxy.py (localhost:8318) bridges Claude Code to Google Gemini with multi-turn tool calling</text>
+
+  <!-- Left Column: Claude Code Request -->
+  <rect x="26" y="96" width="236" height="236" rx="12" fill="#0D253D"/>
+  <text x="44" y="122" fill="#93C5FD" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">1. Claude Code Sends</text>
+  <text x="44" y="140" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">POST http://127.0.0.1:8318/v1/messages</text>
+
+  <rect x="40" y="156" width="208" height="32" rx="6" fill="#162F4A"/>
+  <text x="50" y="176" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="10">Authorization: Bearer &lt;key&gt;</text>
+
+  <rect x="40" y="196" width="208" height="30" rx="6" fill="#162F4A"/>
+  <text x="50" y="215" fill="#E6EEF8" font-family="JetBrains Mono, monospace" font-size="10">system (string or blocks)</text>
+
+  <rect x="40" y="234" width="208" height="30" rx="6" fill="#162F4A"/>
+  <text x="50" y="253" fill="#E6EEF8" font-family="JetBrains Mono, monospace" font-size="10">tool_use / tool_result</text>
+
+  <rect x="40" y="272" width="208" height="44" rx="6" fill="#162F4A"/>
+  <text x="50" y="291" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="10">tools[].input_schema</text>
+  <text x="50" y="306" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">(anyOf, null types, extras)</text>
+
+  <!-- Arrow Left -> Middle -->
+  <line x1="262" y1="214" x2="296" y2="214" stroke="#533AFD" stroke-width="2.5" marker-end="url(#arrInd)"/>
+
+  <!-- Center Column: Proxy Engine -->
+  <rect x="302" y="96" width="356" height="236" rx="12" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="2"/>
+  <text x="480" y="122" text-anchor="middle" fill="#0C4A6E" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="800">2. gemini_proxy.py (FastAPI + httpx)</text>
+  <text x="480" y="139" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="10">Bound strictly to 127.0.0.1:8318 · No stored API keys</text>
+
+  <rect x="320" y="156" width="154" height="74" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="332" y="176" fill="#0284C7" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">Header Auth</text>
+  <text x="332" y="194" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">Forwards per-request</text>
+  <text x="332" y="209" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">key as x-goog-api-key.</text>
+  <text x="332" y="223" fill="#047857" font-family="JetBrains Mono, monospace" font-size="9">Zero Windows env vars</text>
+
+  <rect x="486" y="156" width="154" height="74" rx="8" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="498" y="176" fill="#533AFD" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">thoughtSignature LRU</text>
+  <text x="498" y="194" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">Caches 4,096 signatures</text>
+  <text x="498" y="209" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">by tool_use.id so Gemini</text>
+  <text x="498" y="223" fill="#4434D4" font-family="JetBrains Mono, monospace" font-size="9">tool loops never break</text>
+
+  <rect x="320" y="242" width="154" height="74" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
+  <text x="332" y="262" fill="#B45309" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">Schema Sanitizer</text>
+  <text x="332" y="280" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">Flattens anyOf/oneOf,</text>
+  <text x="332" y="295" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">maps nullable types,</text>
+  <text x="332" y="309" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="9">drops invalid keys</text>
+
+  <rect x="486" y="242" width="154" height="74" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="498" y="262" fill="#059669" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">SSE Translator</text>
+  <text x="498" y="280" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">Merges same-role turns,</text>
+  <text x="498" y="295" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">skips thought chunks,</text>
+  <text x="498" y="309" fill="#047857" font-family="JetBrains Mono, monospace" font-size="9">emits Anthropic SSE</text>
+
+  <!-- Arrow Middle -> Right -->
+  <line x1="658" y1="214" x2="692" y2="214" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arrSky)"/>
+
+  <!-- Right Column: Google Gemini -->
+  <rect x="698" y="96" width="236" height="236" rx="12" fill="#EEF0FF" stroke="#A5B4FC" stroke-width="1.8"/>
+  <text x="716" y="122" fill="#312E81" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">3. Google Gemini API</text>
+  <text x="716" y="140" fill="#4434D4" font-family="JetBrains Mono, monospace" font-size="9.5">v1beta/models/{m}:streamGenerateContent</text>
+
+  <rect x="712" y="156" width="208" height="32" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="722" y="176" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10">x-goog-api-key: &lt;forwarded&gt;</text>
+
+  <rect x="712" y="196" width="208" height="30" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="722" y="215" fill="#0D253D" font-family="JetBrains Mono, monospace" font-size="10">systemInstruction.parts</text>
+
+  <rect x="712" y="234" width="208" height="30" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="722" y="253" fill="#0D253D" font-family="JetBrains Mono, monospace" font-size="10">functionCall / Response</text>
+
+  <rect x="712" y="272" width="208" height="44" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>
+  <text x="722" y="291" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="10">functionDeclarations[]</text>
+  <text x="722" y="306" fill="#486581" font-family="JetBrains Mono, monospace" font-size="9.5">Sanitized Gemini schema</text>
+
+  <!-- Bottom Return SSE Strip -->
+  <rect x="26" y="352" width="908" height="66" rx="12" fill="#F6F9FC" stroke="#E3E8EE" stroke-width="1.5"/>
+  <text x="44" y="375" fill="#0D253D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800">Return Streaming SSE Event Lifecycle Sent Back to Claude Code:</text>
+  <rect x="44" y="385" width="122" height="22" rx="6" fill="#EEF0FF"/><text x="105" y="400" text-anchor="middle" fill="#4434D4" font-family="JetBrains Mono, monospace" font-size="9.5">message_start</text>
+  <text x="176" y="400" text-anchor="middle" fill="#486581" font-size="11">→</text>
+  <rect x="188" y="385" width="150" height="22" rx="6" fill="#F0F9FF"/><text x="263" y="400" text-anchor="middle" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="9.5">content_block_start</text>
+  <text x="348" y="400" text-anchor="middle" fill="#486581" font-size="11">→</text>
+  <rect x="360" y="385" width="160" height="22" rx="6" fill="#ECFDF5"/><text x="440" y="400" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="9.5">text / input_json_delta</text>
+  <text x="530" y="400" text-anchor="middle" fill="#486581" font-size="11">→</text>
+  <rect x="542" y="385" width="142" height="22" rx="6" fill="#FFFBEB"/><text x="613" y="400" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="9.5">content_block_stop</text>
+  <text x="694" y="400" text-anchor="middle" fill="#486581" font-size="11">→</text>
+  <rect x="706" y="385" width="110" height="22" rx="6" fill="#FDF2F8"/><text x="761" y="400" text-anchor="middle" fill="#BE185D" font-family="JetBrains Mono, monospace" font-size="9.5">message_delta</text>
+  <text x="826" y="400" text-anchor="middle" fill="#486581" font-size="11">→</text>
+  <rect x="838" y="385" width="84" height="22" rx="6" fill="#0D253D"/><text x="880" y="400" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9">msg_stop</text>
+</svg>

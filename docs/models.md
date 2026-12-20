@@ -13,7 +13,7 @@
 # Free Models Catalog & Selection Guide
 
 <p align="center">
-  <img src="../assets/free-models-art.jpg" alt="Free AI models multi-provider crystal routing illustration" width="100%" />
+  <img src="../assets/free-models-matrix.svg" alt="Free-tier rate limits and context window comparison chart" width="100%" />
 </p>
 
 > Verified live on **December 20, 2026** from OpenRouter's public API (`https://openrouter.ai/api/v1/models`), Google Gemini's `/v1beta/models`, NaraRouter, and `opencode models` (`@opencode/cli` v2.6.6). Free-tier model IDs, daily caps, and upstream availability change regularly — always verify against your provider's dashboard.

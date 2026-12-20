@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img" aria-label="Comparison chart of free AI model rate limits, context windows, and recommended pairings">
+  <defs>
+    <linearGradient id="emHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="404" rx="16" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="1.5"/>
+  <rect width="960" height="68" rx="16" fill="url(#emHdr)"/>
+  <rect y="48" width="960" height="20" fill="url(#emHdr)"/>
+  <text x="30" y="32" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Free-Tier Rate Limits &amp; Context Window Comparison (Dec 2026)</text>
+  <text x="30" y="53" fill="#D1FAE5" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="12">Plan your daily agentic budget — 1 coding prompt typically sends 3 to 10 API calls during tool loops</text>
+
+  <!-- Left Chart: Daily Request Caps -->
+  <rect x="26" y="92" width="444" height="214" rx="12" fill="#F6F9FC" stroke="#E3E8EE"/>
+  <text x="46" y="118" fill="#0D253D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">Daily Request Caps (RPD — Requests Per Day)</text>
+
+  <!-- Bar 1 -->
+  <text x="46" y="150" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="600">OpenRouter ($10+ tier)</text>
+  <rect x="210" y="137" width="210" height="19" rx="6" fill="#059669"/>
+  <text x="428" y="151" fill="#047857" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1,000</text>
+
+  <!-- Bar 2 -->
+  <text x="46" y="186" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="600">OpenRouter Free (&lt;$10)</text>
+  <rect x="210" y="173" width="52" height="19" rx="6" fill="#533AFD"/>
+  <text x="270" y="187" fill="#4434D4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">50 / day (20 RPM)</text>
+
+  <!-- Bar 3 -->
+  <text x="46" y="222" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="600">Gemini 3 Flash Free</text>
+  <rect x="210" y="209" width="28" height="19" rx="6" fill="#EA2261"/>
+  <text x="246" y="223" fill="#BE185D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">20 / day</text>
+
+  <!-- Bar 4 -->
+  <text x="46" y="258" fill="#334E68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="600">Gemini 3.1 Flash Lite</text>
+  <rect x="210" y="245" width="150" height="19" rx="6" fill="#0284C7"/>
+  <text x="368" y="259" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Higher RPD*</text>
+
+  <text x="46" y="290" fill="#64748B" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10">*Shared pool per account. Resets daily at 00:00 UTC.</text>
+
+  <!-- Right Chart: Context Windows -->
+  <rect x="490" y="92" width="444" height="214" rx="12" fill="#F6F9FC" stroke="#E3E8EE"/>
+  <text x="510" y="118" fill="#0D253D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">OpenRouter :free Context Windows (Tokens)</text>
+
+  <text x="510" y="150" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10">z-ai/glm-5.3:free</text>
+  <rect x="706" y="137" width="160" height="19" rx="6" fill="#7C3AED"/>
+  <text x="874" y="151" fill="#5B21B6" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">1.05M</text>
+
+  <text x="510" y="186" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10">intellect-4:free</text>
+  <rect x="706" y="173" width="160" height="19" rx="6" fill="#533AFD"/>
+  <text x="874" y="187" fill="#4434D4" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">1.05M</text>
+
+  <text x="510" y="222" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10">nemotron-3.5-super-vl</text>
+  <rect x="706" y="209" width="152" height="19" rx="6" fill="#059669"/>
+  <text x="866" y="223" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">1.00M</text>
+
+  <text x="510" y="258" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10">scaledown/toolcall:free</text>
+  <rect x="706" y="245" width="152" height="19" rx="6" fill="#0284C7"/>
+  <text x="866" y="259" fill="#0369A1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">1.00M</text>
+
+  <text x="510" y="290" fill="#334E68" font-family="JetBrains Mono, monospace" font-size="10">gemma-4-31b / flint-1.1</text>
+  <rect x="706" y="277" width="44" height="17" rx="5" fill="#D97706"/>
+  <text x="758" y="290" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">262K</text>
+
+  <!-- Bottom: 30 Models Breakdown -->
+  <rect x="26" y="324" width="908" height="60" rx="12" fill="#0D253D"/>
+  <text x="48" y="352" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800">30 Verified Free Models Indexed:</text>
+  <rect x="282" y="337" width="142" height="32" rx="8" fill="#1E1B4B"/><text x="353" y="357" text-anchor="middle" fill="#A5B4FC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">14 OpenRouter</text>
+  <rect x="438" y="337" width="136" height="32" rx="8" fill="#3B2506"/><text x="506" y="357" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">10 OpenCode v2</text>
+  <rect x="588" y="337" width="132" height="32" rx="8" fill="#0C3652"/><text x="654" y="357" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4 Gemini API</text>
+  <rect x="734" y="337" width="142" height="32" rx="8" fill="#4A0E2A"/><text x="805" y="357" text-anchor="middle" fill="#F9A8D4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2 NaraRouter</text>
+</svg>
